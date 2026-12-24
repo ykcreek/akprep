@@ -20,7 +20,7 @@ export function StatCard({ label, value, icon, detail, tone = 'default' }: StatC
         </span>
       )}
       <div className="flex min-w-0 flex-col gap-1">
-        <span className="eyebrow text-ink-muted">{label}</span>
+        <span className="eyebrow break-words text-ink-muted">{label}</span>
         <span className={cx('text-2xl font-bold', tone === 'success' ? 'text-success' : 'text-ink')}>{value}</span>
         {detail && <span className="text-sm text-ink-secondary">{detail}</span>}
       </div>

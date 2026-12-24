@@ -55,7 +55,7 @@ export function Overlay({ open, onClose, title, variant = 'drawer', footer, chil
         tabIndex={-1}
         className={cx(
           'relative flex flex-col bg-white shadow-md outline-none',
-          variant === 'drawer' ? 'h-full w-full max-w-3xl border-l border-line' : 'm-0 h-full w-full sm:m-4 sm:h-auto sm:rounded-sm',
+          variant === 'drawer' ? 'h-full w-full max-w-[48rem] border-l border-line' : 'm-0 h-full w-full sm:m-4 sm:h-auto sm:rounded-sm',
         )}
       >
         <div className="flex shrink-0 items-center justify-between gap-4 border-b border-line-subtle px-5 py-4 sm:px-6">

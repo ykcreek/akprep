@@ -9,10 +9,10 @@ export interface LogoWallProps {
   logos: Logo[]
 }
 
-/** Grid of school logos — 2 per row on mobile, 4 on desktop; logos grow slightly on hover. */
+/** Grid of school logos — 2 per row on phones, 4 from tablets up; logos grow slightly on hover. */
 export function LogoWall({ logos }: LogoWallProps) {
   return (
-    <ul className="grid grid-cols-2 items-center justify-items-center gap-10 md:grid-cols-4 md:gap-16">
+    <ul className="grid grid-cols-2 items-center justify-items-center gap-10 sm:grid-cols-4 sm:gap-8 md:gap-16">
       {logos.map((logo) => (
         <li key={logo.name} className="group flex h-24 w-full items-center justify-center md:h-30">
           <Image

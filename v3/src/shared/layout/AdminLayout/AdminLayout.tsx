@@ -3,6 +3,7 @@ import { ExternalLink, LayoutDashboard, LogOut, Settings, Users } from 'lucide-r
 import { Link } from '@/shared/components'
 import { useAuth } from '@/shared/auth/AuthContext'
 import { site } from '@/shared/config/site'
+import { cx } from '@/shared/utils/cx'
 
 const nav = [
   { label: 'Dashboard', to: '/admin', icon: LayoutDashboard },
@@ -21,18 +22,53 @@ function Sidebar() {
 
   const [first] = site.name.split(' ')
 
+  // Phones: one compact bar (brand + icon actions, then three equal tabs).
+  // md and up: a fixed sidebar with the actions at the bottom.
+  const actions = (compact: boolean) => (
+    <>
+      <Link
+        to="/"
+        variant="sidebar"
+        className={compact ? 'w-auto p-2 text-night-accent' : 'text-night-accent'}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={compact ? 'Live site (opens in a new tab)' : undefined}
+      >
+        <ExternalLink size={18} aria-hidden="true" />
+        {!compact && 'Live Site'}
+      </Link>
+      <button
+        type="button"
+        onClick={signOut}
+        className={cx('link-sidebar text-night-danger hover:text-night-danger', compact && 'w-auto p-2')}
+        aria-label={compact ? 'Sign out' : undefined}
+      >
+        <LogOut size={18} aria-hidden="true" />
+        {!compact && 'Sign Out'}
+      </button>
+    </>
+  )
+
   return (
-    <aside className="flex flex-col gap-6 bg-night px-3 py-5 md:fixed md:inset-y-0 md:left-0 md:w-64 md:gap-8 md:py-6">
-      <span className="px-3 font-label text-md font-bold tracking-wider text-white uppercase">
-        {first}
-        <span className="font-normal text-night-accent">Admin</span>
-      </span>
+    <aside className="flex flex-col gap-3 bg-night px-3 pt-3 pb-2 md:fixed md:inset-y-0 md:left-0 md:w-64 md:gap-8 md:py-6">
+      <div className="flex items-center justify-between">
+        <span className="px-3 font-label text-md font-bold tracking-wider text-white uppercase">
+          {first}
+          <span className="font-normal text-night-accent">Admin</span>
+        </span>
+        <div className="flex gap-1 md:hidden">{actions(true)}</div>
+      </div>
 
       <nav aria-label="Admin" className="flex flex-col gap-1 md:flex-1">
         <span className="eyebrow mb-2 hidden px-3 text-night-text md:block">Management</span>
-        <div className="flex gap-1 overflow-x-auto md:flex-col">
+        <div className="grid grid-cols-3 gap-1 md:flex md:flex-col">
           {nav.map(({ label, to, icon: Icon }) => (
-            <Link key={to} to={to} variant="sidebar" className="w-auto shrink-0 md:w-full">
+            <Link
+              key={to}
+              to={to}
+              variant="sidebar"
+              className="flex-col gap-1 px-1 py-2 text-xs max-md:aria-[current=page]:shadow-[inset_0_-2px_0_0_var(--color-night-accent)] md:flex-row md:gap-3 md:px-3 md:py-2.5 md:text-sm"
+            >
               <Icon size={18} aria-hidden="true" />
               {label}
             </Link>
@@ -40,16 +76,7 @@ function Sidebar() {
         </div>
       </nav>
 
-      <div className="flex gap-1 border-t border-night-raised pt-4 md:flex-col">
-        <Link to="/" variant="sidebar" className="text-night-accent" target="_blank" rel="noopener noreferrer">
-          <ExternalLink size={18} aria-hidden="true" />
-          Live Site
-        </Link>
-        <button type="button" onClick={signOut} className="link-sidebar text-night-danger hover:text-night-danger">
-          <LogOut size={18} aria-hidden="true" />
-          Sign Out
-        </button>
-      </div>
+      <div className="hidden flex-col gap-1 border-t border-night-raised pt-4 md:flex">{actions(false)}</div>
     </aside>
   )
 }
@@ -66,7 +93,7 @@ export function AdminLayout() {
       </a>
       <Sidebar />
       <main id="admin-main" tabIndex={-1} className="px-4 py-8 outline-none sm:px-8 md:py-10">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-[72rem]">
           <Outlet />
         </div>
       </main>
