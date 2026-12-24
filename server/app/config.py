@@ -21,6 +21,8 @@ def load_config(app):
     app.config["MAIL_USERNAME"] = os.getenv("EMAIL_ADDRESS")
     app.config["MAIL_PASSWORD"] = os.getenv("EMAIL_PASSWORD")
     app.config["MAIL_DEFAULT_SENDER"] = os.getenv("EMAIL_ADDRESS")
+    # Who gets new interest forms (comma-separated). Defaults to EMAIL_ADDRESS.
+    app.config["INTAKE_NOTIFY_TO"] = os.getenv("INTAKE_NOTIFY_TO", "")
 
     app.config["PLAN_URL_STARTER"] = os.getenv("PLAN_URL_STARTER")
     app.config["PLAN_URL_GROWTH"] = os.getenv("PLAN_URL_GROWTH")

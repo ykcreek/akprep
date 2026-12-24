@@ -11,9 +11,9 @@ export const features = {
   accounts: false,
 
   /**
-   * Our own interest form instead of the embedded Google Form.
-   * PREVIEW ONLY: it validates and shows the thank-you screen but is not connected
-   * to the server yet, so set this back to false before deploying to the live site.
+   * Our own interest form instead of the embedded Google Form. It posts to the
+   * backend's /interest-form/submit-form, which emails the founders a CSV.
+   * The backend must be deployed with that endpoint before this goes live.
    */
   nativeInterestForm: true,
 } as const

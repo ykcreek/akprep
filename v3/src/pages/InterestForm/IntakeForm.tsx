@@ -31,14 +31,17 @@ import {
   type IntakeErrors,
   type IntakeValues,
 } from './intake'
+import { submitIntake } from './submitIntake'
 
 const terms = upcomingTerms()
 
-/** Our own interest form. Preview only: submitting validates and shows the thank-you screen but sends nothing yet. */
+/** Our own interest form. Checks answers in the browser, then the server checks them again and emails the founders. */
 export function IntakeForm() {
   const [values, setValues] = useState<IntakeValues>(emptyIntake)
   const [errors, setErrors] = useState<IntakeErrors>({})
   const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [submitError, setSubmitError] = useState<string | null>(null)
 
   const errorCount = Object.keys(errors).length
   const set = <K extends keyof IntakeValues>(key: K, value: IntakeValues[K]) => {
@@ -58,19 +61,37 @@ export function IntakeForm() {
       set(key, e.target.value as never),
   })
 
-  const onSubmit = (e: FormEvent) => {
+  const focusFirstError = (found: IntakeErrors) => {
+    const first = fieldOrder.find((k) => found[k])
+    if (!first) return false
+    const el = document.getElementById(first) ?? document.querySelector<HTMLElement>(`[name="${first}"]`)
+    el?.focus()
+    return true
+  }
+
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault()
+    if (sending) return
+    setSubmitError(null)
+
     const found = validateIntake(values)
     setErrors(found)
-    const first = fieldOrder.find((k) => found[k])
-    if (first) {
-      const el = document.getElementById(first) ?? document.querySelector<HTMLElement>(`[name="${first}"]`)
-      el?.focus()
+    if (focusFirstError(found)) return
+
+    setSending(true)
+    const result = await submitIntake(values)
+    setSending(false)
+
+    if (result.ok) {
+      setSubmitted(true)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
-    // TODO: send to the server once the endpoint is ready
-    setSubmitted(true)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    setSubmitError(result.message)
+    if (result.errors && Object.keys(result.errors).length > 0) {
+      setErrors(result.errors)
+      focusFirstError(result.errors)
+    }
   }
 
   if (submitted) {
@@ -88,10 +109,9 @@ export function IntakeForm() {
             </Text>{' '}
             within a few days.
           </Text>
-          <Alert tone="warning">Preview only — this form isn’t connected yet, so nothing was sent.</Alert>
-          <Button variant="secondary" onClick={() => setSubmitted(false)}>
-            Back to the form
-          </Button>
+          <Text size="sm" tone="muted" align="center">
+            Questions in the meantime? Email <Link href={`mailto:${site.contactEmail}`}>{site.contactEmail}</Link>.
+          </Text>
         </Stack>
       </Card>
     )
@@ -100,8 +120,6 @@ export function IntakeForm() {
   return (
     <Card padding={6} className="sm:p-10">
       <Form gap={10} noValidate onSubmit={onSubmit} aria-label={`${site.name} interest form`}>
-        <Alert tone="warning">Preview — this form isn’t connected yet. Submitting won’t send anything.</Alert>
-
         {errorCount > 0 && (
           <Alert tone="danger">
             {errorCount === 1 ? 'One answer needs' : `${errorCount} answers need`} fixing before you can submit.
@@ -246,8 +264,15 @@ export function IntakeForm() {
         <Honeypot name="website" value={values.website} onChange={(e) => set('website', e.target.value)} />
 
         <Stack gap={3}>
-          <Button type="submit" size="lg" fullWidth>
-            Submit
+          {/* Beside the button, where the person is looking when sending fails */}
+          {submitError && errorCount === 0 && (
+            <Alert tone="danger">
+              {submitError} If it keeps happening, email us at{' '}
+              <Link href={`mailto:${site.contactEmail}`}>{site.contactEmail}</Link>.
+            </Alert>
+          )}
+          <Button type="submit" size="lg" fullWidth disabled={sending} aria-busy={sending}>
+            {sending ? 'Sending…' : 'Submit'}
           </Button>
           <Text size="xs" tone="muted" align="center">
             We use your answers only to evaluate fit and contact you, as described in our{' '}
