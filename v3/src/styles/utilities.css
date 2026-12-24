@@ -1,0 +1,228 @@
+/*
+ * Shared classes. Each one is a pattern several components use, so it is
+ * written once here. They work with variants like any Tailwind class
+ * (hover:card-lift, md:section-lg, …).
+ */
+
+/* ---------- Layout ---------- */
+
+/* Side padding for page content */
+@utility page-x {
+  padding-inline: --spacing(4);
+  @variant sm {
+    padding-inline: --spacing(6);
+  }
+}
+
+/* Vertical rhythm for page sections */
+@utility section-sm {
+  padding-block: --spacing(12);
+}
+@utility section-md {
+  padding-block: --spacing(16);
+  @variant sm {
+    padding-block: --spacing(20);
+  }
+}
+@utility section-lg {
+  padding-block: --spacing(20);
+  @variant sm {
+    padding-block: --spacing(25);
+  }
+}
+
+/* ---------- Text ---------- */
+
+/* Small uppercase label above titles, names, step dates */
+@utility eyebrow {
+  font-family: var(--font-label);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+/* Bulleted list with purple arrows */
+@utility list-arrow {
+  list-style: none;
+  padding: 0;
+  & > li {
+    display: flex;
+    align-items: flex-start;
+    gap: --spacing(3);
+  }
+  & > li::before {
+    content: "→";
+    color: var(--color-primary);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+}
+
+/* ---------- Links ---------- */
+
+@utility link-inline {
+  color: var(--color-primary);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 150ms ease;
+  &:hover {
+    color: var(--color-primary-hover);
+  }
+}
+
+@utility link-subtle {
+  color: var(--color-ink-muted);
+  transition: color 150ms ease;
+  &:hover {
+    color: var(--color-ink);
+  }
+}
+
+@utility link-nav {
+  padding: --spacing(2) --spacing(1);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-ink-secondary);
+  transition: color 300ms ease;
+  &:hover,
+  &[aria-current="page"] {
+    color: var(--color-primary);
+  }
+}
+
+/* ---------- Buttons (used by Button and by Link's button variants) ---------- */
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: --spacing(2);
+  border: 1px solid transparent;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease, opacity 300ms ease;
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@utility btn-sm {
+  min-height: 36px;
+  padding-inline: --spacing(4);
+  font-size: var(--text-xs);
+  border-radius: var(--radius-md);
+}
+@utility btn-md {
+  min-height: 42px;
+  padding-inline: --spacing(5);
+  font-size: 14px;
+  border-radius: var(--radius-md);
+}
+@utility btn-lg {
+  min-height: 56px;
+  padding-inline: --spacing(8);
+  font-size: var(--text-sm);
+  border-radius: var(--radius-sm);
+}
+
+/* Gradient pill — the main call to action (nav Login button in v2) */
+@utility btn-primary {
+  background-image: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+  color: var(--color-white);
+  &:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+}
+
+@utility btn-secondary {
+  background-color: var(--color-white);
+  color: var(--color-ink);
+  border-color: var(--color-line);
+  &:hover:not(:disabled) {
+    border-color: var(--color-ink);
+  }
+}
+
+@utility btn-ghost {
+  background-color: transparent;
+  color: var(--color-ink-secondary);
+  &:hover:not(:disabled) {
+    background-color: var(--color-sunken);
+  }
+}
+
+/* Black, uppercase, square — the pricing card button in v2 */
+@utility btn-dark {
+  background-color: var(--color-ink);
+  color: var(--color-white);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  &:hover:not(:disabled) {
+    background-color: var(--color-primary);
+  }
+}
+
+/* ---------- Surfaces ---------- */
+
+@utility card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Lifts and outlines in purple on hover */
+@utility card-lift {
+  transition: transform 300ms ease, border-color 300ms ease;
+  &:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-primary);
+  }
+}
+
+/* ---------- Forms (Input, Textarea, Select) ---------- */
+
+@utility control {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: --spacing(2) --spacing(3);
+  font-size: var(--text-md);
+  line-height: 1.4;
+  color: var(--color-ink);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+  &::placeholder {
+    color: var(--color-ink-muted);
+  }
+  &:focus-visible {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-subtle);
+  }
+  &:disabled {
+    background-color: var(--color-sunken);
+    cursor: not-allowed;
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+}
+
+@utility control-select {
+  appearance: none;
+  padding-inline-end: --spacing(10);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right --spacing(3) center;
+}
