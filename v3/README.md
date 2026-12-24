@@ -45,3 +45,13 @@ src/
 7. Backend calls go through `useApiQuery` / `apiFetch` so tokens, expiry and errors are handled the same way everywhere.
 8. Third-party iframes only through `<Embed>`, which allows Google Docs/Drive and Cal.com only.
 9. New pattern? Add it to `src/shared/components` and show it on `/styleguide`.
+
+## Deployment
+
+v3 is hosted on Firebase Hosting (project `vitaprep-3cda2`). `firebase.json` sets the single-page-app rewrite, caching and security headers, including a Content-Security-Policy.
+
+- **Preview.** Every PR that touches `v3/` is linted, built and deployed to a temporary preview URL. The link is posted on the PR and expires after 7 days. See `.github/workflows/firebase-hosting-pull-request.yml`.
+- **Live.** Deploys are manual for now: GitHub → Actions → **v3 live deploy** → Run workflow (`.github/workflows/firebase-hosting-merge.yml`). The file explains how to switch to automatic deploys on merge.
+- **Build settings.** `VITE_API_URL`, `VITE_FIREBASE_API_KEY` and `VITE_FIREBASE_PROJECT_ID` are GitHub repository variables, not secrets, because they are public client values. Deploys authenticate with the `FIREBASE_SERVICE_ACCOUNT_VITAPREP_3CDA2` secret.
+- **New external service** (API host, iframe, script). Add its origin to the Content-Security-Policy in `firebase.json`, or the browser will block it. The policy lists the backend URL explicitly, so update it if `VITE_API_URL` changes.
+- **Deploying by hand.** Run `npm run build && firebase deploy --only hosting` from `v3/`. You need a Firebase account with access to the project.
