@@ -3,6 +3,7 @@
 React + TypeScript + Vite + Tailwind CSS v4.
 
 ```bash
+cp .env.example .env   # then fill in the values (same as v2's .env)
 npm install
 npm run dev        # http://localhost:5173  (style guide at /styleguide)
 npm run lint       # also enforces the rules below
@@ -19,14 +20,18 @@ src/
     base.css         page-wide defaults
   shared/
     components/      one component per HTML element or pattern — the only place raw tags are written
-    layout/          SiteLayout, Header, Footer
+    layout/          SiteLayout (header/footer) and AdminLayout (sidebar) + AdminPage
+    auth/            sign-in, session, ProtectedRoute, apiFetch + useApiQuery for backend calls
     assets/images.ts every image path (files live in public/images/)
-    config/site.ts   site name, nav links, payment links
+    config/site.ts   site name, nav links, prices, legal settings, payment & embed links
+    config/env.ts    typed access to .env values
+    types/student.ts Student type + normalizer for backend records
     utils/classes.ts prop → class lookups (gap, padding, tone, …)
   pages/
-    Home/
-      Home.tsx       stacks the sections
-      sections/      Hero, Admissions, Results, Process, Services
+    Home/            Home.tsx + sections/ (Hero, Admissions, Results, Process, Services)
+    AboutUs/ FAQ/ InterestForm/ Login/ Legal/   public pages
+    Client/          student dashboard (signed-in students)
+    Admin/           Dashboard, Students (+ StudentDetail), SiteEditor (admins)
 ```
 
 ## Rules
@@ -37,4 +42,6 @@ src/
 4. **Pages are a list of `<Section>`s.** Section sets vertical spacing, background and content width, so every page lines up.
 5. **Images go through `images.ts`.**
 6. Breakpoints: `sm` = 640px, `md` = 900px (layouts go multi-column and the full nav appears).
-7. New pattern? Add it to `src/shared/components` and show it on `/styleguide`.
+7. Backend calls go through `useApiQuery` / `apiFetch` so tokens, expiry and errors are handled the same way everywhere.
+8. Third-party iframes only through `<Embed>`, which allows Google Docs/Drive and Cal.com only.
+9. New pattern? Add it to `src/shared/components` and show it on `/styleguide`.

@@ -15,6 +15,13 @@ export const site = {
     package: 'https://buy.stripe.com/14AaEXdqw12p40d5yB18c04',
   },
 
+  /** Third-party pages embedded on the site (must be allowed in the Embed component) */
+  embeds: {
+    interestForm:
+      'https://docs.google.com/forms/d/e/1FAIpQLSfnJkY0IqROOqFqPGpUpQWTioM6He9EqT9sBfAQ-X_fO-yhkA/viewform?embedded=true',
+    bookingCalendar: 'https://cal.com/vita-prep-cb06c0/intro-call',
+  },
+
   pricing: {
     hourly: 40,
     packagePrice: 200,
