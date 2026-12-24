@@ -55,3 +55,15 @@ v3 is hosted on Firebase Hosting (project `vitaprep-3cda2`). `firebase.json` set
 - **Build settings.** `VITE_API_URL`, `VITE_FIREBASE_API_KEY` and `VITE_FIREBASE_PROJECT_ID` are GitHub repository variables, not secrets, because they are public client values. Deploys authenticate with the `FIREBASE_SERVICE_ACCOUNT_VITAPREP_3CDA2` secret.
 - **New external service** (API host, iframe, script). Add its origin to the Content-Security-Policy in `firebase.json`, or the browser will block it. The policy lists the backend URL explicitly, so update it if `VITE_API_URL` changes.
 - **Deploying by hand.** Run `npm run build && firebase deploy --only hosting` from `v3/`. You need a Firebase account with access to the project.
+
+## Feature switches
+
+`src/shared/config/features.ts` turns whole areas of the site on or off without deleting code.
+
+- **`accounts`** (currently **off**) controls sign-in, the student portal (`/client`) and the admin area (`/admin`). While it is off:
+  - those routes show the Not Found page
+  - the header has no Login button
+  - the Privacy Policy and Terms leave out accounts
+  - the code is left out of the build
+
+  To bring it back, set it to `true`. Then test sign-in against the backend before deploying.
