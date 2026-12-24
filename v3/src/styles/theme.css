@@ -13,15 +13,20 @@
   --color-white: #ffffff;
   --color-black: #000000;
 
-  --color-primary: #8e4cf8;
+  /*
+   * Colors are checked against WCAG 2.1 AA contrast (4.5:1 for normal text).
+   * primary passes on both white (4.9) and surface (4.6); white text on primary
+   * and primary-hover passes; ink-muted passes on white (5.1). Re-check if you
+   * change any of these: low-contrast text is a common accessibility complaint.
+   */
+  --color-primary: #8a47f5;
   --color-primary-hover: #7a37ea;
-  --color-primary-light: #b78df5;
   --color-primary-subtle: #f3ecfe;
 
   /* Text */
   --color-ink: #1a1a1a;
   --color-ink-secondary: #555558;
-  --color-ink-muted: #8e8e93;
+  --color-ink-muted: #6e6e73;
 
   /* Backgrounds */
   --color-surface: #f9f9fb;
