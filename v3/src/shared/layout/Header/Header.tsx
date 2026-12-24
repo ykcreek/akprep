@@ -4,6 +4,7 @@ import { Button, Container, Image, Link, Text } from '@/shared/components'
 import { images } from '@/shared/assets/images'
 import { useAuth } from '@/shared/auth/AuthContext'
 import { homeFor } from '@/shared/auth/session'
+import { features } from '@/shared/config/features'
 import { mainNav, site } from '@/shared/config/site'
 
 function MenuIcon({ open }: { open: boolean }) {
@@ -26,9 +27,9 @@ export function Header() {
     navigate('/login', { replace: true })
   }
 
-  /** Login, or Dashboard + Sign out when signed in. */
+  /** Login, or Dashboard + Sign out when signed in. Nothing while accounts are switched off. */
   const accountActions = (mobile: boolean) =>
-    session ? (
+    !features.accounts ? null : session ? (
       <>
         <Link to={homeFor(session.role)} variant="nav" onClick={close}>
           Dashboard

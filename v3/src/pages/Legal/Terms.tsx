@@ -1,4 +1,5 @@
 import { Document, DocumentSection, DocumentSummary, Link, List, ListItem, Text } from '@/shared/components'
+import { features } from '@/shared/config/features'
 import { legal, site } from '@/shared/config/site'
 
 const email = <Link href={`mailto:${site.contactEmail}`}>{site.contactEmail}</Link>
@@ -23,7 +24,7 @@ export default function Terms() {
 
       <DocumentSection id="agreement" number={1} title="Agreeing to these terms">
         <Text>
-          By using our website, submitting our interest form, creating an account or paying for services, you agree
+          By using our website, submitting our interest form{features.accounts && ', creating an account'} or paying for services, you agree
           to these Terms of Service and our <Link to="/privacy">Privacy Policy</Link>. If you do not agree, please do
           not use our services.
         </Text>

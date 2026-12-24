@@ -1,4 +1,5 @@
 import { Document, DocumentSection, DocumentSummary, Link, List, ListItem, Text } from '@/shared/components'
+import { features } from '@/shared/config/features'
 import { legal, site } from '@/shared/config/site'
 
 const email = <Link href={`mailto:${site.contactEmail}`}>{site.contactEmail}</Link>
@@ -23,14 +24,14 @@ export default function Privacy() {
       <DocumentSection id="who-we-are" number={1} title="Who we are">
         <Text>
           {site.name} (“{site.name},” “we,” “us”) is an independent college transfer admissions coaching service based
-          in {legal.governingState}, USA. This policy applies to our website, our interest form and student portal, and
+          in {legal.governingState}, USA. This policy applies to our website, our interest form{features.accounts && ' and student portal'}, and
           the coaching services we provide. Contact us at {email}.
         </Text>
       </DocumentSection>
 
       <DocumentSection id="information-we-collect" number={2} title="Information we collect">
         <Text>
-          <Text as="strong" weight="semibold">Information you give us.</Text> When you fill out our interest form, create an account, book
+          <Text as="strong" weight="semibold">Information you give us.</Text> When you fill out our interest form, {features.accounts && 'create an account, '}book
           sessions or email us, you may provide:
         </Text>
         <List gap={2}>
@@ -42,7 +43,9 @@ export default function Privacy() {
           <ListItem>
             Application materials you choose to share with us, such as essay drafts, résumés and notes.
           </ListItem>
-          <ListItem>Account login details. Passwords are handled by Google Firebase Authentication; we never see them.</ListItem>
+          {features.accounts && (
+            <ListItem>Account login details. Passwords are handled by Google Firebase Authentication; we never see them.</ListItem>
+          )}
           <ListItem>Messages and anything else you choose to tell us.</ListItem>
         </List>
         <Text>
@@ -53,8 +56,10 @@ export default function Privacy() {
         <Text>
           <Text as="strong" weight="semibold">Information collected automatically.</Text> Like most websites, our hosting providers
           automatically log basic technical information when you visit, such as your IP address, browser type and the
-          pages you request, for security and to keep the site running. If you sign in, we store a login token in
-          your browser’s local storage to keep you signed in. We do not use advertising cookies, analytics trackers or
+          pages you request, for security and to keep the site running.{' '}
+          {features.accounts &&
+            'If you sign in, we store a login token in your browser’s local storage to keep you signed in. '}
+          We do not use advertising cookies, analytics trackers or
           social media pixels.
         </Text>
       </DocumentSection>
@@ -62,7 +67,7 @@ export default function Privacy() {
       <DocumentSection id="how-we-use" number={3} title="How we use your information">
         <List gap={2}>
           <ListItem>To evaluate whether we are a good fit and to provide our coaching services.</ListItem>
-          <ListItem>To communicate with you about your applications, sessions and account.</ListItem>
+          <ListItem>To communicate with you about your applications{features.accounts ? ', sessions and account' : ' and sessions'}.</ListItem>
           <ListItem>To process payments and refunds and keep business and tax records.</ListItem>
           <ListItem>To keep our website and services secure and prevent fraud.</ListItem>
           <ListItem>To comply with the law.</ListItem>

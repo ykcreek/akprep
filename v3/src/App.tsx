@@ -3,6 +3,7 @@ import { AuthProvider } from '@/shared/auth/AuthProvider'
 import { ProtectedRoute } from '@/shared/auth/ProtectedRoute'
 import { SiteLayout } from '@/shared/layout/SiteLayout/SiteLayout'
 import { AdminLayout } from '@/shared/layout/AdminLayout/AdminLayout'
+import { features } from '@/shared/config/features'
 
 // Public
 import Home from '@/pages/Home/Home'
@@ -33,34 +34,38 @@ export default function App() {
             <Route path="/about-us" element={<AboutUs />} />
             <Route path="/faq" element={<FAQ />} />
             <Route path="/interest-form" element={<InterestForm />} />
-            <Route path="/login" element={<Login />} />
+            {features.accounts && <Route path="/login" element={<Login />} />}
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/accessibility" element={<Accessibility />} />
             <Route path="/styleguide" element={<StyleGuide />} />
-            <Route
-              path="/client"
-              element={
-                <ProtectedRoute role="student">
-                  <Client />
-                </ProtectedRoute>
-              }
-            />
+            {features.accounts && (
+              <Route
+                path="/client"
+                element={
+                  <ProtectedRoute role="student">
+                    <Client />
+                  </ProtectedRoute>
+                }
+              />
+            )}
             <Route path="*" element={<NotFound />} />
           </Route>
 
-          <Route
-            path="/admin"
-            element={
-              <ProtectedRoute role="admin">
-                <AdminLayout />
-              </ProtectedRoute>
-            }
-          >
-            <Route index element={<Dashboard />} />
-            <Route path="students" element={<Students />} />
-            <Route path="site-editor" element={<SiteEditor />} />
-          </Route>
+          {features.accounts && (
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute role="admin">
+                  <AdminLayout />
+                </ProtectedRoute>
+              }
+            >
+              <Route index element={<Dashboard />} />
+              <Route path="students" element={<Students />} />
+              <Route path="site-editor" element={<SiteEditor />} />
+            </Route>
+          )}
         </Routes>
       </AuthProvider>
     </BrowserRouter>
