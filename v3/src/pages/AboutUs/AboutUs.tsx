@@ -76,7 +76,7 @@ export default function AboutUs() {
 
       {founders.map((founder, i) => (
         <Section key={founder.name} tone={i % 2 === 1 ? 'surface' : 'default'} divider={i === 0}>
-          <Split ratio="wide" align="start" gap={16} reverse={i % 2 === 1}>
+          <Split ratio="media" align="start" gap={16} reverse={i % 2 === 1}>
             <Stack gap={5}>
               {founder.story.map((paragraph, p) => (
                 <Text key={p} size={p === 0 ? 'xl' : 'lg'} tone={p === 0 ? 'default' : 'secondary'}>
@@ -84,7 +84,8 @@ export default function AboutUs() {
                 </Text>
               ))}
             </Stack>
-            <Stack gap={3} className="md:sticky md:top-24">
+            {/* Photo first and smaller when stacked; beside the story (and sticky) once side by side */}
+            <Stack gap={3} className="order-first mx-auto w-full max-w-[18rem] md:sticky md:top-24 md:order-none md:max-w-none">
               <Image src={founder.photo} alt={founder.name} ratio="3/4" radius="sm" elevated />
               <Stack gap={0} className="text-center">
                 <Eyebrow tone="default" size="sm" className="tracking-wide">

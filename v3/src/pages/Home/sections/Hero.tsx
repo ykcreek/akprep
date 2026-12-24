@@ -19,10 +19,10 @@ export function Hero() {
       <Split ratio="wide">
         <Stack gap={10}>
           <Stack gap={6}>
-            <Heading level={1} align="center">
+            <Heading level={1} align="center" className="md:text-left">
               Guiding Students Into Their <Text as="span" tone="primary">Dream Schools.</Text>
             </Heading>
-            <Text size="lg" tone="secondary" align="center">
+            <Text size="lg" tone="secondary" align="center" className="md:text-left">
               We help students craft standout transfer applications with proven, student-led systems.
             </Text>
           </Stack>
@@ -35,11 +35,11 @@ export function Hero() {
           </Grid>
         </Stack>
 
-        <Grid columns={2} gap={5}>
+        <Grid columns={2} gap={4} respond="fixed" className="sm:gap-5">
           {founders.map((f) => (
             <Stack key={f.name} gap={3}>
               <Image src={f.photo} alt={f.name} ratio="4/3" radius="sm" elevated priority />
-              <Stack gap={0} className="text-center md:text-left">
+              <Stack gap={0} className="text-center">
                 <Eyebrow tone="default" size="sm" className="tracking-wide">
                   {f.name}
                 </Eyebrow>

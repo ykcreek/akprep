@@ -5,7 +5,7 @@ export interface Column<T> {
   key: string
   header: string
   render: (row: T) => ReactNode
-  /** Tailwind width class, e.g. "w-1/4". */
+  /** Tailwind width class, e.g. "w-24", or "md:w-1/4" to let the column fill the row on phones. */
   width?: string
   /** Hide on small screens. */
   hideOnMobile?: boolean

@@ -16,7 +16,7 @@ export function Services() {
       <Stack gap={16}>
         <SectionHeader title="Our Services & Pricing" />
         <Split ratio="wide" align="start">
-          <Stack gap={8}>
+          <Stack gap={8} className="mx-auto w-full max-w-[34rem] md:max-w-none">
             <Price amount={site.pricing.hourly} unit="/hour" />
             <List marker="arrow" gap={5}>
               {hourlyIncludes.map((item) => (
@@ -29,7 +29,7 @@ export function Services() {
             </List>
           </Stack>
 
-          <Stack gap={6} align="center">
+          <Stack gap={6} align="center" className="mx-auto w-full max-w-[34rem] md:max-w-none">
             <Card tone="surface" padding={12} interactive className="w-full text-center">
               <Stack gap={4} align="center">
                 <Heading level={3} size="lg" className="font-label tracking-wide uppercase">

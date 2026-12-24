@@ -38,16 +38,16 @@ export default function Dashboard() {
       description={`${site.name} performance & operations`}
       meta={<Badge tone="warning">Sample data — not connected yet</Badge>}
     >
-      <Grid columns={4} gap={5}>
+      <Grid columns={4} gap={5} respond="self">
         {metrics.map((m) => (
           <StatCard key={m.label} {...m} />
         ))}
       </Grid>
 
-      <Split ratio="wide" align="start" gap={10}>
+      <Split ratio="wide" align="start" gap={10} respond="self">
         <Stack gap={5}>
           <CardTitle>Management Centers</CardTitle>
-          <Grid columns={2} gap={5}>
+          <Grid columns={2} gap={5} respond="self">
             <Card padding={6} interactive>
               <Stack gap={4}>
                 <Text as="span" weight="bold" className="flex items-center gap-2 font-label">

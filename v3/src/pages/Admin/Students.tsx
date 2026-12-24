@@ -10,7 +10,7 @@ const columns: Column<Student>[] = [
   {
     key: 'name',
     header: 'Name',
-    width: 'w-1/4',
+    width: 'md:w-1/4',
     render: (s) => (
       <Stack gap={0}>
         <Text as="span" weight="bold" className="truncate text-ink">
@@ -22,10 +22,10 @@ const columns: Column<Student>[] = [
       </Stack>
     ),
   },
-  { key: 'college', header: 'Current Institution', width: 'w-1/4', hideOnMobile: true, render: (s) => s.college ?? '—' },
+  { key: 'college', header: 'Current Institution', width: 'md:w-1/4', hideOnMobile: true, render: (s) => s.college ?? '—' },
   { key: 'gpa', header: 'GPA', width: 'w-24', render: (s) => (s.gpa ? <Badge>{s.gpa}</Badge> : '—') },
-  { key: 'targets', header: 'Target Schools', width: 'w-1/4', hideOnMobile: true, render: (s) => s.targetSchools ?? '—' },
-  { key: 'date', header: 'Date', width: 'w-28', hideOnMobile: true, render: (s) => formatDate(s.submittedAt) ?? '—' },
+  { key: 'targets', header: 'Target Schools', width: 'md:w-1/4', hideOnMobile: true, render: (s) => s.targetSchools ?? '—' },
+  { key: 'date', header: 'Date', width: 'md:w-28', hideOnMobile: true, render: (s) => formatDate(s.submittedAt) ?? '—' },
 ]
 
 export default function Students() {
