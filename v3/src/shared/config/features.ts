@@ -9,4 +9,11 @@ export const features = {
    * no Login button, and the Privacy Policy and Terms leave out accounts.
    */
   accounts: false,
+
+  /**
+   * Our own interest form instead of the embedded Google Form.
+   * PREVIEW ONLY: it validates and shows the thank-you screen but is not connected
+   * to the server yet, so set this back to false before deploying to the live site.
+   */
+  nativeInterestForm: true,
 } as const

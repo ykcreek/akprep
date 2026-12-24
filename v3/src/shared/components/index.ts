@@ -57,7 +57,11 @@ export { Overlay, type OverlayProps } from './Overlay/Overlay'
 
 // Actions & forms
 export { Button, type ButtonProps } from './Button/Button'
-export { Form, Field, type FormProps, type FieldProps } from './Form/Form'
+export { Form, Field, FieldError, type FormProps, type FieldProps } from './Form/Form'
+export { Fieldset, type FieldsetProps } from './Fieldset/Fieldset'
+export { Checkbox, type CheckboxProps } from './Checkbox/Checkbox'
+export { ChoiceGroup, type ChoiceGroupProps, type Choice } from './ChoiceGroup/ChoiceGroup'
+export { Honeypot } from './Honeypot/Honeypot'
 export { Label, type LabelProps } from './Label/Label'
 export { Input, type InputProps } from './Input/Input'
 export { Textarea, type TextareaProps } from './Textarea/Textarea'
