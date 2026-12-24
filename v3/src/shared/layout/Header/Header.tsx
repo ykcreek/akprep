@@ -1,6 +1,9 @@
 import { useState } from 'react'
-import { Container, Image, Link, Text } from '@/shared/components'
+import { useNavigate } from 'react-router-dom'
+import { Button, Container, Image, Link, Text } from '@/shared/components'
 import { images } from '@/shared/assets/images'
+import { useAuth } from '@/shared/auth/AuthContext'
+import { homeFor } from '@/shared/auth/session'
 import { mainNav, site } from '@/shared/config/site'
 
 function MenuIcon({ open }: { open: boolean }) {
@@ -13,7 +16,32 @@ function MenuIcon({ open }: { open: boolean }) {
 
 export function Header() {
   const [open, setOpen] = useState(false)
+  const { session, logout } = useAuth()
+  const navigate = useNavigate()
   const close = () => setOpen(false)
+
+  const signOut = () => {
+    logout()
+    close()
+    navigate('/login', { replace: true })
+  }
+
+  /** Login, or Dashboard + Sign out when signed in. */
+  const accountActions = (mobile: boolean) =>
+    session ? (
+      <>
+        <Link to={homeFor(session.role)} variant="nav" onClick={close}>
+          Dashboard
+        </Link>
+        <Button variant="secondary" size={mobile ? 'lg' : 'md'} fullWidth={mobile} onClick={signOut}>
+          Sign out
+        </Button>
+      </>
+    ) : (
+      <Link to="/login" variant="primary" size={mobile ? 'lg' : 'md'} fullWidth={mobile} onClick={close}>
+        Login
+      </Link>
+    )
 
   return (
     <header className="sticky top-0 z-50 border-b border-black/8 bg-white/75 backdrop-blur-md backdrop-saturate-180">
@@ -32,9 +60,7 @@ export function Header() {
               {item.label}
             </Link>
           ))}
-          <Link to="/login" variant="primary">
-            Login
-          </Link>
+          {accountActions(false)}
         </nav>
 
         {/* Mobile toggle */}
@@ -62,9 +88,7 @@ export function Header() {
               {item.label}
             </Link>
           ))}
-          <Link to="/login" variant="primary" size="lg" fullWidth onClick={close} className="rounded-md">
-            Login
-          </Link>
+          {accountActions(true)}
         </nav>
       )}
     </header>

@@ -94,6 +94,30 @@
   }
 }
 
+/* Admin sidebar item (Link variant="sidebar" and the sign-out button) */
+@utility link-sidebar {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: --spacing(3);
+  padding: --spacing(2.5) --spacing(3);
+  border-radius: 6px;
+  font-family: var(--font-label);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-night-text);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+  &:hover,
+  &[aria-current="page"] {
+    background-color: var(--color-night-raised);
+    color: var(--color-white);
+  }
+  &[aria-current="page"] {
+    box-shadow: inset 3px 0 0 0 var(--color-night-accent);
+  }
+}
+
 /* ---------- Buttons (used by Button and by Link's button variants) ---------- */
 
 @utility btn {

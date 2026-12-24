@@ -37,8 +37,19 @@
   --color-line-subtle: #f0f0f2;
   --color-line-strong: #d4d4d8;
 
-  --color-danger: #ef4444;
-  --color-success: #16a34a;
+  --color-danger: #b91c1c;
+  --color-danger-subtle: #fef2f2;
+  --color-success: #15803d;
+  --color-success-subtle: #f0fdf4;
+  --color-warning: #a16207;
+  --color-warning-subtle: #fefce8;
+
+  /* Dark surfaces (admin sidebar) */
+  --color-night: #18181b;
+  --color-night-raised: #27272a;
+  --color-night-text: #a1a1aa;
+  --color-night-accent: #c084fc;
+  --color-night-danger: #f87171;
 
   /* ---- Fonts ---- */
   --font-serif: "Charter", "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
@@ -94,4 +105,10 @@
   --shadow-sm: 0 10px 30px rgb(0 0 0 / 0.02);
   --shadow-md: 0 15px 40px rgb(0 0 0 / 0.04);
   --shadow-lg: 0 15px 45px rgb(0 0 0 / 0.35);
+
+  /* ---- Motion ---- */
+  @keyframes loading-slide {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(300%); }
+  }
 }

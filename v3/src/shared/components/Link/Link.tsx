@@ -9,6 +9,8 @@ const variantClass = {
   subtle: 'link-subtle',
   /** Header navigation; turns purple on the current page */
   nav: 'link-nav',
+  /** Admin sidebar item on the dark background; highlighted on the current page */
+  sidebar: 'link-sidebar',
   /** No styling — wrap a logo or card */
   plain: '',
   /** Links that look like buttons — same classes as <Button> */
@@ -47,7 +49,7 @@ export function Link(props: LinkProps) {
   if ('to' in rest && rest.to !== undefined) {
     const routerProps = rest as Omit<InternalLinkProps, keyof CommonProps>
     // NavLink sets aria-current="page" on the active route, which link-nav styles
-    return variant === 'nav' ? (
+    return variant === 'nav' || variant === 'sidebar' ? (
       <NavLink {...routerProps} className={classes} end />
     ) : (
       <RouterLink {...routerProps} className={classes} />
