@@ -7,11 +7,7 @@ load_dotenv()
 
 mail = Mail()
 
-SECRET = os.getenv("JWT_SECRET")
-
 def load_config(app):
-    app.db = firestore.Client()
-
     app.config["STRIPE_SECRET_KEY"] = os.getenv("STRIPE_SECRET_KEY")
     app.config["YOUR_DOMAIN"] = os.getenv("YOUR_DOMAIN")
 
