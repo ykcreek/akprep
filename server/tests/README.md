@@ -1,6 +1,6 @@
 # Server tests
 
-From `server/`, using Python 3.10 to 3.12. grpcio has no wheels for newer versions yet.
+From `server/`, using Python 3.10 or newer (tested on 3.12 and 3.15).
 
 ```sh
 pip install -r requirements.txt -r requirements-dev.txt
