@@ -153,12 +153,27 @@ def _cell(value):
     return text
 
 
+def intake_header():
+    """Column titles, in order — the first row of the CSV and the Google Sheet."""
+    return [label for _, label in COLUMNS]
+
+
+def intake_row(clean):
+    """This submission's values as readable text, in column order. No formula
+    guard: the Sheet stores them as plain text (see sheets.py)."""
+    row = []
+    for key, _ in COLUMNS:
+        value = _display(key, clean.get(key))
+        row.append(("Yes" if value else "No") if isinstance(value, bool) else ("" if value is None else str(value)))
+    return row
+
+
 def intake_csv(clean):
     """A two-row CSV (header + this submission), ready to open in Sheets or Excel."""
     buffer = io.StringIO()
     writer = csv.writer(buffer)
-    writer.writerow([label for _, label in COLUMNS])
-    writer.writerow([_cell(_display(key, clean.get(key))) for key, _ in COLUMNS])
+    writer.writerow(intake_header())
+    writer.writerow([_cell(value) for value in intake_row(clean)])
     # BOM so Excel opens accented names correctly
     return ("﻿" + buffer.getvalue()).encode("utf-8")
 

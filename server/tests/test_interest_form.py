@@ -11,6 +11,7 @@ from flask import Flask
 
 from app.config import mail
 from app.routes import interest_form as route
+from app.utils import sheets
 
 VALID = {
     "firstName": "Priya",
@@ -50,7 +51,9 @@ def client():
     mail.init_app(app)
     app.register_blueprint(route.interest_form)
     route.limiter._hits.clear()
-    return app.test_client()
+    sheets._has_header.clear()
+    client = app.test_client()
+    return client
 
 
 def post(client, body, ip="1.2.3.4"):
@@ -171,3 +174,86 @@ def test_email_failure_returns_generic_error(client, monkeypatch):
     res, _ = post(client, VALID)
     assert res.status_code == 502
     assert "secret" not in res.get_data(as_text=True)
+
+
+# --- Google Sheet ---------------------------------------------------------------
+
+
+class FakeResponse:
+    def __init__(self, data=None, status=200):
+        self._data, self.status_code = data or {}, status
+
+    def json(self):
+        return self._data
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise RuntimeError(f"HTTP {self.status_code}")
+
+
+class FakeSheets:
+    """Stands in for the Google Sheets API: remembers appended rows."""
+
+    def __init__(self, fail=False):
+        self.rows, self.fail, self.params = [], fail, []
+
+    def get(self, url, **kwargs):
+        return FakeResponse({"values": self.rows[:1]} if self.rows else {})
+
+    def post(self, url, params=None, json=None, **kwargs):
+        if self.fail:
+            return FakeResponse(status=403)
+        assert url.endswith("/values/A1:append")
+        self.params.append(params)
+        self.rows.extend(json["values"])
+        return FakeResponse()
+
+
+@pytest.fixture
+def sheet(client, monkeypatch):
+    fake = FakeSheets()
+    monkeypatch.setattr(sheets, "_default_session", lambda: fake)
+    client.application.config["INTAKE_SHEET_ID"] = "sheet-123"
+    return fake
+
+
+def test_rows_added_to_sheet_with_header_once(client, sheet):
+    assert post(client, VALID)[0].status_code == 200
+    assert post(client, {**VALID, "firstName": "Sam"})[0].status_code == 200
+    header, first, second = sheet.rows
+    assert header[1] == "First name" and first[1] == "Priya" and second[1] == "Sam"
+    assert dict(zip(header, first))["Transfer term"] == "Fall 2027"
+    assert all(p["valueInputOption"] == "RAW" for p in sheet.params)
+
+
+def test_sheet_keeps_formulas_as_plain_text(client, sheet):
+    post(client, {**VALID, "notes": "=IMPORTXML(\"http://evil\",\"//a\")"})
+    header, row = sheet.rows
+    # RAW input: stored exactly as typed, never evaluated
+    assert dict(zip(header, row))["Notes"].startswith("=IMPORTXML")
+
+
+def test_email_failure_still_succeeds_when_sheet_saved(client, sheet, monkeypatch):
+    monkeypatch.setattr(route, "send_intake_email", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("smtp")))
+    res, _ = post(client, VALID)
+    assert res.status_code == 200 and len(sheet.rows) == 2
+
+
+def test_sheet_failure_still_succeeds_when_emailed(client, sheet):
+    sheet.fail = True
+    res, outbox = post(client, VALID)
+    assert res.status_code == 200 and len(outbox) == 1
+
+
+def test_both_failing_returns_error(client, sheet, monkeypatch):
+    sheet.fail = True
+    monkeypatch.setattr(route, "send_intake_email", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("smtp")))
+    res, _ = post(client, VALID)
+    assert res.status_code == 502
+
+
+def test_no_sheet_configured_means_email_only(client, monkeypatch):
+    called = []
+    monkeypatch.setattr(sheets, "append_row", lambda *a, **k: called.append(a))
+    res, outbox = post(client, VALID)
+    assert res.status_code == 200 and len(outbox) == 1 and called == []

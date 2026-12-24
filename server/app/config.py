@@ -23,6 +23,8 @@ def load_config(app):
     app.config["MAIL_DEFAULT_SENDER"] = os.getenv("EMAIL_ADDRESS")
     # Who gets new interest forms (comma-separated). Defaults to EMAIL_ADDRESS.
     app.config["INTAKE_NOTIFY_TO"] = os.getenv("INTAKE_NOTIFY_TO", "")
+    # Google Sheet that collects every interest form (the long id in its URL). Optional.
+    app.config["INTAKE_SHEET_ID"] = os.getenv("INTAKE_SHEET_ID", "")
 
     app.config["PLAN_URL_STARTER"] = os.getenv("PLAN_URL_STARTER")
     app.config["PLAN_URL_GROWTH"] = os.getenv("PLAN_URL_GROWTH")

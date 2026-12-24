@@ -38,6 +38,8 @@ app.config.update(
     MAIL_PASSWORD=os.getenv("EMAIL_PASSWORD"),
     MAIL_DEFAULT_SENDER=sender,
     INTAKE_NOTIFY_TO=os.getenv("INTAKE_NOTIFY_TO", ""),
+    # Only set this locally if you have Google credentials (see tests/README.md)
+    INTAKE_SHEET_ID=os.getenv("INTAKE_SHEET_ID", ""),
     # Record emails instead of sending them unless --send
     MAIL_SUPPRESS_SEND=not send,
 )
@@ -61,4 +63,6 @@ email_dispatched.connect(print_email)
 
 if __name__ == "__main__":
     print(f"Interest form endpoint on http://localhost:5055 — emails {'WILL be sent' if send else 'are printed, not sent'}")
+    sheet = app.config["INTAKE_SHEET_ID"]
+    print(f"Google Sheet: {'rows WILL be added to ' + sheet if sheet else 'off (INTAKE_SHEET_ID not set)'}")
     app.run(port=5055, debug=True)
