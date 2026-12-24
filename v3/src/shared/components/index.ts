@@ -29,6 +29,14 @@ export { Card, type CardProps } from './Card/Card'
 export { Feature, type FeatureProps } from './Feature/Feature'
 export { Price, type PriceProps } from './Price/Price'
 export { Timeline, type TimelineProps, type TimelineStep } from './Timeline/Timeline'
+export {
+  Document,
+  DocumentSection,
+  DocumentSummary,
+  type DocumentProps,
+  type DocumentSectionProps,
+  type DocumentSummaryProps,
+} from './Document/Document'
 
 // Actions & forms
 export { Button, type ButtonProps } from './Button/Button'

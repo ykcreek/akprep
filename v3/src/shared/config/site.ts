@@ -1,11 +1,37 @@
-/** Site-wide copy and navigation, shared by the header, footer and pages. */
+/** Site-wide copy, contact details, legal settings and navigation. */
 export const site = {
   name: 'Vita Prep',
-  disclaimer: 'Vita provides advising and coaching only; we do not guarantee admission to any institution.',
+  contactEmail: 'service.vitaprep@gmail.com',
+
+  disclaimer:
+    'Vita Prep provides advising and coaching only; we do not guarantee admission to any institution. Individual results vary.',
+
+  /** Shown wherever school names or logos appear. */
+  affiliationDisclaimer:
+    'Acceptances earned by past Vita Prep students. Vita Prep is an independent service and is not affiliated with, sponsored by, or endorsed by any college or university shown. All logos and names are trademarks of their respective owners.',
+
   /** Stripe Payment Links (public checkout pages — safe to ship in the frontend) */
   payments: {
     package: 'https://buy.stripe.com/14AaEXdqw12p40d5yB18c04',
   },
+
+  pricing: {
+    hourly: 40,
+    packagePrice: 200,
+    packageHours: 5,
+  },
+} as const
+
+/**
+ * Settings the legal pages depend on. Changing any of these changes what the
+ * Terms and Privacy Policy promise — update `effectiveDate` whenever you do.
+ */
+export const legal = {
+  effectiveDate: 'December 24, 2026',
+  governingState: 'New Jersey',
+  refundWindowDays: 7,
+  minimumAge: 13,
+  adultAge: 18,
 } as const
 
 export interface NavItem {
@@ -23,4 +49,6 @@ export const mainNav: NavItem[] = [
 export const footerNav: NavItem[] = [
   { label: 'Privacy Policy', to: '/privacy' },
   { label: 'Terms of Service', to: '/terms' },
+  { label: 'Refund Policy', to: '/terms#refunds' },
+  { label: 'Accessibility', to: '/accessibility' },
 ]

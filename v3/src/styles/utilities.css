@@ -132,9 +132,10 @@
   border-radius: var(--radius-sm);
 }
 
-/* Gradient pill — the main call to action (nav Login button in v2) */
+/* Gradient pill — the main call to action (nav Login button in v2).
+   Both gradient stops keep white text above 4.5:1 contrast. */
 @utility btn-primary {
-  background-image: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+  background-image: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
   color: var(--color-white);
   &:hover:not(:disabled) {
     opacity: 0.9;
