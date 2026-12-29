@@ -1,5 +1,4 @@
 import { Accordion, Link, Section, SectionHeader, Stack, Text } from '@/shared/components'
-import { legal } from '@/shared/config/site'
 
 const faqs = [
   {
@@ -23,11 +22,10 @@ const faqs = [
       'We offer both hourly consulting and discounted starter packages. Payments are handled securely online before sessions commence, and you can add hours as needed throughout the cycle.',
   },
   {
-    question: 'What is your refund policy for coaching?',
+    question: 'What is your refund policy?',
     answer: (
       <Text>
-        You can get a full refund if you ask within {legal.refundWindowDays} days of purchase and before your first
-        session has started. See our <Link to="/terms#refunds">refund policy</Link> for details.
+        All sales are final; we do not offer refunds. See our <Link to="/terms#refunds">refund policy</Link> for details.
       </Text>
     ),
   },
@@ -44,10 +42,6 @@ const faqs = [
         <Link to="/resources/playbook">Transfer Playbook</Link> and <Link to="/resources/essay-review">Essay Review</Link>.
       </Text>
     ),
-  },
-  {
-    question: 'What is the refund policy for guides and essay reviews?',
-    answer: 'We are still finalizing it, and will publish it before any of these go on sale.',
   },
   {
     question: 'Is this safe to use?',

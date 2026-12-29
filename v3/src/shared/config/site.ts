@@ -34,9 +34,8 @@ export const site = {
  * Terms and Privacy Policy promise — update `effectiveDate` whenever you do.
  */
 export const legal = {
-  effectiveDate: 'December 24, 2026',
+  effectiveDate: 'December 29, 2026',
   governingState: 'New Jersey',
-  refundWindowDays: 7,
   minimumAge: 13,
   adultAge: 18,
 } as const

@@ -3,7 +3,6 @@ import { features } from '@/shared/config/features'
 import { legal, site } from '@/shared/config/site'
 
 const email = <Link href={`mailto:${site.contactEmail}`}>{site.contactEmail}</Link>
-const days = legal.refundWindowDays
 
 export default function Terms() {
   return (
@@ -16,7 +15,7 @@ export default function Terms() {
         points={[
           'We coach and advise; you write and submit your own applications.',
           'We cannot and do not guarantee admission to any school.',
-          `Full refund if you ask within ${days} days of purchase and before your first session starts.`,
+          'All sales are final. We do not offer refunds.',
           `If you are under ${legal.adultAge}, a parent or guardian must agree to these terms and make the purchase.`,
           'We are not affiliated with any college or university.',
         ]}
@@ -83,20 +82,11 @@ export default function Terms() {
       </DocumentSection>
 
       <DocumentSection id="refunds" number={7} title="Refund policy">
+        <Text>
+          <Text as="strong" weight="semibold">All sales are final. We do not offer refunds</Text> for coaching hours,
+          packages, essay reviews or downloads, including unused time.
+        </Text>
         <List gap={2}>
-          <ListItem>
-            <Text as="strong" weight="semibold">Within {days} days:</Text> you can get a full refund if you ask within{' '}
-            {days} days of your purchase and before your first paid session has started.
-          </ListItem>
-          <ListItem>
-            <Text as="strong" weight="semibold">After that:</Text> once {days} days have passed, or once your first
-            session has started, payments are non-refundable.
-          </ListItem>
-          <ListItem>
-            <Text as="strong" weight="semibold">How to ask:</Text> email {email} from the address you used to pay,
-            with your name and purchase date. Approved refunds go back to your original payment method, usually within
-            5–10 business days depending on your bank.
-          </ListItem>
           <ListItem>
             <Text as="strong" weight="semibold">If we cancel:</Text> if we are unable to provide services you have paid
             for, we will refund the unused portion.

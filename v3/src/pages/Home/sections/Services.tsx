@@ -48,9 +48,8 @@ export function Services() {
                 </Link>
                 {/* Key purchase terms shown before payment, not only in the Terms page */}
                 <Text size="xs" tone="muted">
-                  By purchasing you agree to our <Link to="/terms">Terms</Link>. Full refund within{' '}
-                  {legal.refundWindowDays} days if no session has started (<Link to="/terms#refunds">refund policy</Link>
-                  ). Under {legal.adultAge}? A parent or guardian must make the purchase.
+                  By purchasing you agree to our <Link to="/terms">Terms</Link>. All sales are final; no
+                  refunds (<Link to="/terms#refunds">refund policy</Link>). Under {legal.adultAge}? A parent or guardian must make the purchase.
                 </Text>
               </Stack>
             </Card>
