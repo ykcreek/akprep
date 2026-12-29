@@ -114,6 +114,7 @@ export default function FAQ() {
             <Stack
               key={g.id}
               id={g.id}
+              data-reveal
               gap={6}
               className="scroll-mt-24 border-t border-line pt-10 pb-6 md:grid md:grid-cols-[1fr_2fr] md:gap-16 md:pt-12 md:pb-8"
             >
@@ -130,7 +131,7 @@ export default function FAQ() {
         </Stack>
 
         {/* Closing band: the next step for anyone whose question isn't here */}
-        <Card tone="surface" padding={8} className="md:p-12">
+        <Card tone="surface" padding={8} className="md:p-12" data-reveal>
           <Split ratio="wide" gap={6}>
             <Stack gap={2} className="text-center md:text-left">
               <Heading level={2} size="xl">
