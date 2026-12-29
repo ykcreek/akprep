@@ -6,9 +6,7 @@ import { site } from './site'
 
 export type ProductId =
   | 'checklist'
-  | 'teardown-stern'
-  | 'teardown-vanderbilt'
-  | 'teardown-michigan'
+  | 'teardown'
   | 'playbook'
   | 'essay-review'
   | 'one-on-one'
@@ -33,29 +31,6 @@ export interface Product {
 /** Shown on every product page. */
 export const learningOnly = 'For learning only; do not copy any essay into an application.'
 
-/**
- * `essays` describes what is in the pack. Only call them transfer essays once we have
- * confirmed they answered that school's transfer prompt.
- */
-function teardown(id: ProductId, school: string, essays: string): Product {
-  return {
-    id,
-    name: `${school} Teardown`,
-    price_usd: 19,
-    status: 'presale',
-    cta: `Get the ${school} teardown`,
-    url: 'TODO',
-    audience: `Applicants to ${school} who want to see how a real essay worked.`,
-    format: 'PDF, 8–12 pages',
-    includes: [
-      essays,
-      `A breakdown of ${school}’s current transfer prompt`,
-      '“What to borrow / what not to copy” notes',
-      'A short outline template',
-    ],
-  }
-}
-
 export const products: Record<ProductId, Product> = {
   checklist: {
     id: 'checklist',
@@ -72,9 +47,23 @@ export const products: Record<ProductId, Product> = {
       'A “Stuck here? Start here” box for each stage',
     ],
   },
-  'teardown-stern': teardown('teardown-stern', 'NYU Stern', '2 annotated real transfer essays'),
-  'teardown-vanderbilt': teardown('teardown-vanderbilt', 'Vanderbilt', '2 annotated real essays'),
-  'teardown-michigan': teardown('teardown-michigan', 'Michigan', '2 annotated real essays'),
+  // Call these transfer essays only once we have confirmed each answered its school's transfer prompt
+  teardown: {
+    id: 'teardown',
+    name: 'NYU Stern and Vanderbilt Teardown',
+    price_usd: 19,
+    status: 'presale',
+    cta: 'Get the teardown',
+    url: 'TODO',
+    audience: 'Applicants to NYU Stern or Vanderbilt who want to see how a real essay worked.',
+    format: 'PDF',
+    includes: [
+      'Annotated real essays for NYU Stern and Vanderbilt',
+      'A breakdown of each school’s current transfer prompt',
+      '“What to borrow / what not to copy” notes',
+      'A short outline template',
+    ],
+  },
   playbook: {
     id: 'playbook',
     name: 'The Transfer Playbook',
@@ -123,8 +112,6 @@ export const products: Record<ProductId, Product> = {
     includes: [],
   },
 }
-
-export const teardownIds: ProductId[] = ['teardown-stern', 'teardown-vanderbilt', 'teardown-michigan']
 
 export const isOnSale = (p: Product) => p.status === 'live' && p.url !== 'TODO'
 export const isFounding = (p: Product) => Boolean(p.founding_open && p.founding_price_usd)

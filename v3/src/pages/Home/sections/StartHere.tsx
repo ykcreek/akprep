@@ -2,7 +2,7 @@ import { Card, EmailCapture, Grid, Heading, Link, Section, SectionHeader, Stack,
 import { products } from '@/shared/config/products'
 
 const routes = [
-  { stuck: 'The “why transfer” essay for my target school', product: 'School Teardown', to: '/#teardowns' },
+  { stuck: 'The “why transfer” essay for my target school', product: 'NYU Stern and Vanderbilt Teardown', to: '/resources/teardown' },
   { stuck: 'I want the whole system', product: products.playbook.name, to: '/resources/playbook' },
   { stuck: 'I have a draft', product: products['essay-review'].name, to: '/resources/essay-review' },
   { stuck: 'I want personal help from start to finish', product: products['one-on-one'].name, to: '/#one-on-one' },

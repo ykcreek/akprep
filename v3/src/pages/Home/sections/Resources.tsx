@@ -1,14 +1,13 @@
 import { Card, Eyebrow, Grid, Heading, Link, List, ListItem, Price, Section, SectionHeader, Stack, Text } from '@/shared/components'
-import { isFounding, isOnSale, learningOnly, products, teardownIds, type Product } from '@/shared/config/products'
+import { isFounding, isOnSale, learningOnly, products } from '@/shared/config/products'
 
 const cards = [
   {
-    eyebrow: 'One school',
-    title: 'School Teardown',
-    product: products['teardown-stern'],
-    summary: 'See how real essays worked for one school.',
-    includes: ['2 annotated real essays per school', 'Current prompt breakdown', 'Borrow / don’t copy notes', 'Outline template'],
-    links: teardownIds.map((id) => products[id]),
+    title: 'NYU Stern & Vanderbilt',
+    eyebrow: 'School teardown',
+    product: products.teardown,
+    summary: 'See how real essays worked for NYU Stern and Vanderbilt.',
+    includes: ['Annotated essays for both schools', 'Current prompt breakdowns', 'Borrow / don’t copy notes', 'Outline template'],
   },
   {
     eyebrow: 'The whole system',
@@ -16,7 +15,6 @@ const cards = [
     product: products.playbook,
     summary: products.playbook.audience,
     includes: ['Every teardown essay we have', '“Why transfer” narrative', 'Recommendations, GPA and credits', 'Worksheet, timeline and checklist'],
-    links: [products.playbook],
   },
   {
     eyebrow: 'Your draft',
@@ -24,15 +22,8 @@ const cards = [
     product: products['essay-review'],
     summary: 'Written, annotated feedback on one essay.',
     includes: ['Annotated feedback on your draft', 'Matched to your school and prompt', 'No rewriting — the essay stays yours'],
-    links: [products['essay-review']],
   },
 ]
-
-const buttonText = (p: Product, many: boolean) => {
-  const school = many ? p.name.replace(' Teardown', '') : ''
-  if (isOnSale(p)) return many ? school : p.cta
-  return many ? `${school} waitlist` : 'Join the waitlist'
-}
 
 export function Resources() {
   return (
@@ -53,7 +44,6 @@ export function Resources() {
                     <Price
                       amount={founding ? card.product.founding_price_usd! : card.product.price_usd}
                       was={founding ? card.product.price_usd : undefined}
-                      unit={card.links.length > 1 ? 'each' : undefined}
                       tone="primary"
                       smallCurrency={false}
                       align="center"
@@ -75,11 +65,9 @@ export function Resources() {
                     ))}
                   </List>
                   <Stack gap={3} className="mt-auto">
-                    {card.links.map((p) => (
-                      <Link key={p.id} to={`/resources/${p.id}`} variant="dark" size="lg" fullWidth>
-                        {buttonText(p, card.links.length > 1)}
-                      </Link>
-                    ))}
+                    <Link to={`/resources/${card.product.id}`} variant="dark" size="lg" fullWidth>
+                      {isOnSale(card.product) ? card.product.cta : 'Join the waitlist'}
+                    </Link>
                   </Stack>
                 </Stack>
               </Card>

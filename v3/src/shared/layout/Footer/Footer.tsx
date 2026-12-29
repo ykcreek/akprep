@@ -1,5 +1,4 @@
-import { Container, EmailCapture, Link, Stack, Text } from '@/shared/components'
-import { products } from '@/shared/config/products'
+import { Container, Link, Stack, Text } from '@/shared/components'
 import { footerNav, site } from '@/shared/config/site'
 
 export function Footer() {
@@ -7,12 +6,6 @@ export function Footer() {
     <footer className="mt-auto border-t border-line-subtle bg-white py-8">
       <Container>
         <Stack gap={5}>
-          <Stack gap={2} className="mx-auto w-full max-w-[26rem]">
-            <Text weight="semibold" align="center">
-              Get the free transfer timeline checklist
-            </Text>
-            <EmailCapture source="footer" cta={products.checklist.cta} />
-          </Stack>
           <Stack direction="row" collapseOnMobile justify="between" align="center" gap={5}>
             <Text size="sm" tone="muted" className="text-center md:text-left">
               © {new Date().getFullYear()} {site.name}. All rights reserved. Questions?{' '}

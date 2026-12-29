@@ -34,13 +34,13 @@ const faqs = [
   {
     question: 'Who are the guides and reviews for?',
     answer:
-      'Transfer applicants. A School Teardown is for one target school, the Transfer Playbook covers the whole process, and Essay Review is for students who already have a draft.',
+      'Transfer applicants. The School Teardown is for NYU Stern and Vanderbilt applicants, the Transfer Playbook covers the whole process, and Essay Review is for students who already have a draft.',
   },
   {
     question: 'What is inside each one?',
     answer: (
       <Text>
-        Each product page lists its contents: <Link to="/resources/teardown-stern">School Teardown</Link>,{' '}
+        Each product page lists its contents: <Link to="/resources/teardown">School Teardown</Link>,{' '}
         <Link to="/resources/playbook">Transfer Playbook</Link> and <Link to="/resources/essay-review">Essay Review</Link>.
       </Text>
     ),

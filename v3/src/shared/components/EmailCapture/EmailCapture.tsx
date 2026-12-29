@@ -8,7 +8,7 @@ import { Stack } from '../Stack/Stack'
 import { Text } from '../Text/Text'
 
 /** Where the signup came from, to be stored with the address. */
-export type SignupSource = 'hero' | 'router' | 'footer' | 'post-purchase' | 'product'
+export type SignupSource = 'hero' | 'router' | 'post-purchase' | 'product'
 
 export interface EmailCaptureProps {
   source: SignupSource
