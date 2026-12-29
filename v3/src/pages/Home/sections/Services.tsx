@@ -1,4 +1,5 @@
 import { Card, Heading, Link, List, ListItem, Price, Section, SectionHeader, Split, Stack, Text } from '@/shared/components'
+import { products } from '@/shared/config/products'
 import { legal, site } from '@/shared/config/site'
 
 const hourlyIncludes = [
@@ -12,7 +13,7 @@ const hourlyIncludes = [
 
 export function Services() {
   return (
-    <Section spacing="lg">
+    <Section spacing="lg" id="one-on-one">
       <Stack gap={16}>
         <SectionHeader title="Our Services & Pricing" />
         <Split ratio="wide" align="start">
@@ -42,11 +43,13 @@ export function Services() {
                 <Link href={site.payments.package} target="_self" variant="dark" size="lg" fullWidth>
                   Get Started
                 </Link>
+                <Link href={products['one-on-one'].url} variant="secondary" size="lg" fullWidth>
+                  {products['one-on-one'].cta}
+                </Link>
                 {/* Key purchase terms shown before payment, not only in the Terms page */}
                 <Text size="xs" tone="muted">
-                  By purchasing you agree to our <Link to="/terms">Terms</Link>. Full refund within{' '}
-                  {legal.refundWindowDays} days if no session has started (<Link to="/terms#refunds">refund policy</Link>
-                  ). Under {legal.adultAge}? A parent or guardian must make the purchase.
+                  By purchasing you agree to our <Link to="/terms">Terms</Link>. All sales are final; no
+                  refunds (<Link to="/terms#refunds">refund policy</Link>). Under {legal.adultAge}? A parent or guardian must make the purchase.
                 </Text>
               </Stack>
             </Card>

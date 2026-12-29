@@ -12,11 +12,12 @@ const founders = [
       'That experience led me to start tutoring elementary and middle school students in Python while I was still in eighth grade. I did it without charging, simply because I enjoyed helping others learn and grow. Teaching and mentorship became a recurring theme in my life long before I realized it would matter professionally.',
       'In high school, my interests continued to expand. I became involved in clubs such as National Honor Society and the Asian American Club, and I developed a passion for photography. At the time, I was exploring different paths without a clear academic end goal. I briefly considered medicine after shadowing a dentist, but through that process I opened my first investment account and was introduced to finance. That moment shifted everything. Finance combined problem solving, strategy, and creativity in a way that finally felt aligned with how I thought.',
       'I began my college journey at the Kelley School of Business, where I studied finance and joined organizations such as the Capital Markets club and the Asset Management Club. While Kelley provided a strong foundation, I knew I wanted to challenge myself further. I made the decision to transfer, a process that required clarity, discipline, and honest self-assessment.',
-      'Today, I am a student at NYU Stern pursuing a career in finance, with long-term goals in entrepreneurship. Vita Prep reflects how I approach growth: through mentorship, community, and action. For both Arnav and me, Vita is not a resume line. It is a space where students feel supported, learn from people who have been in their position, and gain the confidence to take control of their own paths.',
+      'Today, I am a student at NYU Stern pursuing a career in finance, with long-term goals in entrepreneurship. Vita Prep reflects how I approach growth: through mentorship, community, and action. For me, Vita is not a resume line. It is a space where students feel supported, learn from people who have been in their position, and gain the confidence to take control of their own paths.',
     ],
   },
   {
     name: 'Arnav Raghuvanshi',
+    role: 'Former Co-Founder',
     school: 'NYU Stern',
     photo: images.team.arnav,
     story: [
@@ -94,6 +95,11 @@ export default function AboutUs() {
                 <Text as="span" size="sm" tone="primary" italic>
                   {founder.school}
                 </Text>
+                {founder.role && (
+                  <Text as="span" size="sm" tone="muted">
+                    {founder.role}
+                  </Text>
+                )}
               </Stack>
             </Stack>
           </Split>

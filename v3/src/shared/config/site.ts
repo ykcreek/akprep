@@ -1,7 +1,7 @@
 /** Site-wide copy, contact details, legal settings and navigation. */
 export const site = {
   name: 'Vita Prep',
-  contactEmail: 'service.vitaprep@gmail.com',
+  contactEmail: 'vitaprep.service@gmail.com',
 
   disclaimer:
     'Vita Prep provides advising and coaching only; we do not guarantee admission to any institution. Individual results vary.',
@@ -34,9 +34,8 @@ export const site = {
  * Terms and Privacy Policy promise — update `effectiveDate` whenever you do.
  */
 export const legal = {
-  effectiveDate: 'December 24, 2026',
+  effectiveDate: 'December 29, 2026',
   governingState: 'New Jersey',
-  refundWindowDays: 7,
   minimumAge: 13,
   adultAge: 18,
 } as const

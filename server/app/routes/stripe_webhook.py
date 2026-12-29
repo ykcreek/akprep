@@ -1,5 +1,6 @@
 """
-POST /stripe/webhook: emails buyers the PDFs they paid for.
+POST /stripe/webhook: emails buyers what they paid for: PDFs as attachments, and for an
+Essay Review, the link to send us their essay.
 
 Stripe calls this when a checkout finishes (including Payment Link checkouts). The
 browser's success page is never trusted for this: anyone can open it without paying.
@@ -16,7 +17,7 @@ from flask import Blueprint, current_app, g, jsonify
 from app.utils import deliveries, storage
 from app.utils.email_utils import send_purchase_email
 from app.utils.stripe_auth import require_stripe_signature
-from app.utils.stripe_products import BadPdfName, pdf_items
+from app.utils.stripe_products import BadPdfName, contents
 
 log = logging.getLogger(__name__)
 
@@ -48,15 +49,21 @@ def receive():
     return _deliver(checkout)
 
 
+def essay_intake_url(checkout_id):
+    """The page where an Essay Review buyer sends their draft. The checkout id proves they paid."""
+    site = current_app.config["SITE_URL"].rstrip("/")
+    return f"{site}/essay-review/intake?session_id={checkout_id}"
+
+
 def _deliver(checkout):
     checkout_id = checkout["id"]
     config = current_app.config
-    if not config.get("STRIPE_SECRET_KEY") or not config.get("PDF_BUCKET"):
-        log.error("Stripe webhook: STRIPE_SECRET_KEY or PDF_BUCKET is not set, so %s was not delivered", checkout_id)
+    if not config.get("STRIPE_SECRET_KEY"):
+        log.error("Stripe webhook: STRIPE_SECRET_KEY is not set, so %s was not delivered", checkout_id)
         return jsonify({"error": "Not configured."}), 500
 
     try:
-        items = pdf_items(checkout_id)
+        bought = contents(checkout_id)
     except BadPdfName as e:
         log.error("Stripe webhook: product %s has an invalid pdf name in its metadata", e)
         return jsonify({"error": "Product misconfigured."}), 500
@@ -64,12 +71,15 @@ def _deliver(checkout):
         log.exception("Stripe webhook: could not read the items of %s", checkout_id)
         return jsonify({"error": "Try again."}), 500
 
-    if not items:
+    if bought.empty:
         return _ok("nothing to deliver")
+    if bought.pdfs and not config.get("PDF_BUCKET"):
+        log.error("Stripe webhook: PDF_BUCKET is not set, so %s was not delivered", checkout_id)
+        return jsonify({"error": "Not configured."}), 500
 
     email = (checkout.get("customer_details") or {}).get("email")
     if not email:
-        log.error("Stripe webhook: %s has no buyer email, so its PDF was not sent", checkout_id)
+        log.error("Stripe webhook: %s has no buyer email, so its purchase was not sent", checkout_id)
         return _ok("no email")
 
     try:
@@ -83,11 +93,17 @@ def _deliver(checkout):
 
     try:
         files, total = [], 0
-        for item in items:
+        for item in bought.pdfs:
             data = storage.download(config["PDF_BUCKET"], item.file, MAX_ATTACHMENT_BYTES - total)
             total += len(data)
             files.append((os.path.basename(item.file), data))
-        send_purchase_email(email, [item.product for item in items], files)
+        send_purchase_email(
+            email,
+            products=[item.product for item in bought.pdfs],
+            files=files,
+            essay_review=bought.essay_review_name if bought.essay_reviews else None,
+            essay_url=essay_intake_url(checkout_id) if bought.essay_reviews else None,
+        )
     except Exception:
         # Log which checkout failed, never the buyer's details
         log.exception("Stripe webhook: delivering %s failed; Stripe will retry", checkout_id)

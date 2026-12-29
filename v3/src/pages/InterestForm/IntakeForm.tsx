@@ -21,7 +21,6 @@ import {
 } from '@/shared/components'
 import { legal, site } from '@/shared/config/site'
 import {
-  consultantChoices,
   emptyIntake,
   fieldOrder,
   planOptions,
@@ -209,13 +208,6 @@ export function IntakeForm() {
             onChange={(v) => set('spokenBefore', v as IntakeValues['spokenBefore'])}
             required
             error={errors.spokenBefore}
-          />
-          <ChoiceGroup
-            name="consultant"
-            legend="Would you like to work with a particular founder?"
-            choices={consultantChoices}
-            value={values.consultant}
-            onChange={(v) => set('consultant', v)}
           />
           <Field id="plan" label="Which option interests you?">
             <Select options={planOptions} placeholder="Choose one (optional)" {...text('plan')} />

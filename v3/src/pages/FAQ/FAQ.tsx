@@ -1,5 +1,4 @@
 import { Accordion, Link, Section, SectionHeader, Stack, Text } from '@/shared/components'
-import { legal } from '@/shared/config/site'
 
 const faqs = [
   {
@@ -26,15 +25,37 @@ const faqs = [
     question: 'What is your refund policy?',
     answer: (
       <Text>
-        You can get a full refund if you ask within {legal.refundWindowDays} days of purchase and before your first
-        session has started. See our <Link to="/terms#refunds">refund policy</Link> for details.
+        All sales are final; we do not offer refunds. See our <Link to="/terms#refunds">refund policy</Link> for details.
+      </Text>
+    ),
+  },
+  {
+    question: 'Who are the guides and reviews for?',
+    answer:
+      'Transfer applicants. The School Teardown is for NYU Stern and Vanderbilt applicants, the Transfer Playbook covers the whole process, and Essay Review is for students who already have a draft.',
+  },
+  {
+    question: 'What is inside each one?',
+    answer: (
+      <Text>
+        Each product page lists its contents: <Link to="/resources/teardown">School Teardown</Link>,{' '}
+        <Link to="/resources/playbook">Transfer Playbook</Link> and <Link to="/resources/essay-review">Essay Review</Link>.
+      </Text>
+    ),
+  },
+  {
+    question: 'Is this safe to use?',
+    answer: (
+      <Text>
+        Yes, when used to learn. Never copy any essay, or part of one, into an application. Everything you submit must be
+        your own work. See our <Link to="/terms#academic-integrity">academic integrity terms</Link>.
       </Text>
     ),
   },
   {
     question: 'Can I transfer into schools other than NYU Stern?',
     answer:
-      'Absolutely. While our founders are at Stern, our systems are built for all elite institutions including Ivy League, T-20, and top-tier public universities like UC Berkeley or UMich.',
+      'Absolutely. While Vita Prep started at NYU Stern, our systems are built for all elite institutions including Ivy League, T-20, and top-tier public universities like UC Berkeley or UMich.',
   },
   {
     question: "What if I haven't decided which schools to apply to yet?",

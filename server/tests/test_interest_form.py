@@ -29,7 +29,6 @@ VALID = {
     "schools": "NYU Stern, Michigan Ross",
     "extracurriculars": "Debate",
     "spokenBefore": "no",
-    "consultant": "none",
     "plan": "package",
     "notes": "",
     "agreeTerms": True,

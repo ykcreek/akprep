@@ -18,6 +18,8 @@ __pycache__/
 tests/
 requirements-dev.txt
 dev_interest_form.py
+send_newsletter.py
+newsletters/
 
 # Repo and editor files
 .git/

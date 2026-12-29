@@ -1,21 +1,23 @@
 """
-Finds the PDFs a Stripe checkout paid for.
+Reads what a Stripe checkout paid for.
 
-Each product that comes with a PDF has `pdf` in its metadata (Stripe dashboard →
-Product catalogue → the product → Metadata), set to the file's name in the PDF bucket,
-e.g. `pdf` = `why-nyu-essay.pdf`. Products without it are ignored.
+Products are tagged in the Stripe dashboard (Product catalogue → the product → Metadata):
+- `pdf` = the file's name in the PDF bucket, e.g. `why-nyu-essay.pdf`: the buyer is emailed it
+- `service` = `essay-review`: the buyer is sent a link to submit their essay
+Products with neither are ignored.
 
 Uses STRIPE_SECRET_KEY. A restricted key is enough and safer than the full secret key:
 Read access to Checkout Sessions, Prices and Products, nothing else.
 """
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import stripe
 from flask import current_app
 
 # Plain file names, optionally in folders. No "..", no leading slash, must end in .pdf
 PDF_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 ._()/-]{0,200}\.pdf$")
+ESSAY_REVIEW = "essay-review"
 
 
 class BadPdfName(Exception):
@@ -28,20 +30,47 @@ class PdfItem:
     file: str  # the file's name in the PDF bucket
 
 
-def pdf_items(checkout_id, client=None):
-    client = client or stripe.StripeClient(current_app.config["STRIPE_SECRET_KEY"])
-    items = client.checkout.sessions.line_items.list(
+@dataclass
+class Contents:
+    pdfs: list = field(default_factory=list)
+    # How many essay reviews were bought (one essay each)
+    essay_reviews: int = 0
+    essay_review_name: str = ""
+
+    @property
+    def empty(self):
+        return not self.pdfs and not self.essay_reviews
+
+
+def _client(client):
+    return client or stripe.StripeClient(current_app.config["STRIPE_SECRET_KEY"])
+
+
+def contents(checkout_id, client=None):
+    items = _client(client).checkout.sessions.line_items.list(
         checkout_id, params={"limit": 100, "expand": ["data.price.product"]}
     )
 
-    found = []
+    found = Contents()
     for item in items.data:
         product = item.price.product if item.price else None
-        name = (product.metadata or {}).get("pdf") if product else None
-        if not name:
+        if not product:
             continue
-        if not PDF_NAME.match(name) or ".." in name:
-            raise BadPdfName(product.id)
-        if all(existing.file != name for existing in found):
-            found.append(PdfItem(product=product.name, file=name))
+        metadata = product.metadata or {}
+
+        if metadata.get("service") == ESSAY_REVIEW:
+            found.essay_reviews += item.quantity or 1
+            found.essay_review_name = product.name
+
+        name = metadata.get("pdf")
+        if name:
+            if not PDF_NAME.match(name) or ".." in name:
+                raise BadPdfName(product.id)
+            if all(existing.file != name for existing in found.pdfs):
+                found.pdfs.append(PdfItem(product=product.name, file=name))
     return found
+
+
+def checkout(checkout_id, client=None):
+    """The Checkout Session itself, straight from Stripe."""
+    return _client(client).checkout.sessions.retrieve(checkout_id)

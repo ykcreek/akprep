@@ -2,6 +2,7 @@ import {
   Button,
   Card,
   Divider,
+  EmailCapture,
   Eyebrow,
   Feature,
   Grid,
@@ -123,6 +124,7 @@ export default function StyleGuide() {
           <Stack direction="row" gap={12} align="center" wrap>
             <Price amount={40} unit="/hour" />
             <Price amount={200} tone="primary" smallCurrency={false} />
+            <Price amount={39} was={59} tone="primary" smallCurrency={false} />
           </Stack>
         </Stack>
       </Section>
@@ -146,7 +148,7 @@ export default function StyleGuide() {
           <Eyebrow tone="muted">Images</Eyebrow>
           <Grid columns={3}>
             <Image src={images.team.krissh} alt="Krissh" ratio="4/3" radius="sm" elevated />
-            <Image src={images.team.arnav} alt="Arnav" ratio="1/1" radius="full" />
+            <Image src={images.team.krissh} alt="Krissh" ratio="1/1" radius="full" />
             <Image src={images.admissions.primary} alt="Admissions" ratio="4/3" radius="md" />
           </Grid>
         </Stack>
@@ -180,6 +182,7 @@ export default function StyleGuide() {
             <Textarea id="sg-notes" placeholder="Anything we should know?" />
           </Stack>
           <Button fullWidth>Submit</Button>
+          <EmailCapture source="product" cta="Email signup" />
         </Stack>
       </Section>
 

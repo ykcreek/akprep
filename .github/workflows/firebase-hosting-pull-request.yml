@@ -1,6 +1,6 @@
-# Checks v3 and deploys it to a temporary Firebase preview URL for every PR that touches it.
-# The preview link is posted on the PR and expires after 7 days.
-name: v3 preview
+# Checks v3 on every PR that touches it and publishes it to the staging site,
+# https://vitaprep-staging.web.app. One site for all PRs, so the most recent deploy wins.
+name: v3 staging
 
 on:
   pull_request:
@@ -14,11 +14,11 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: preview-${{ github.event.pull_request.number }}
+  group: staging # shared by all PRs, since they share one site
   cancel-in-progress: true
 
 jobs:
-  build_and_preview:
+  build_and_deploy:
     # PRs from forks don't get secrets, so only run for branches in this repo
     if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
@@ -46,10 +46,20 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build # runs the typecheck too
-      - uses: FirebaseExtended/action-hosting-deploy@v0
+      # A second Hosting site in the same project. The default site is the live website,
+      # so the site is named here to keep PRs from ever deploying to it.
+      - name: Point the config at the staging site
+        run: |
+          # Also ask search engines not to index staging
+          jq '.hosting.site = "vitaprep-staging"
+              | .hosting.headers[0].headers += [{ "key": "X-Robots-Tag", "value": "noindex" }]' \
+            firebase.json > firebase.staging.json
+          mv firebase.staging.json firebase.json
+      - name: Deploy to staging
+        uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_VITAPREP_3CDA2 }}
           projectId: vitaprep-3cda2
           entryPoint: v3
-          expires: 7d
+          channelId: live # the staging site's own live channel, not the website's

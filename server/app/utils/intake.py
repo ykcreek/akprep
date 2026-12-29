@@ -32,7 +32,6 @@ TEXT_FIELDS = {
 CHOICE_FIELDS = {
     "adult": ("18 or older", {"yes", "no"}),
     "spokenBefore": ("Spoken with us before", {"yes", "no"}),
-    "consultant": ("Founder preference", {"none", "krissh", "arnav"}),
     "plan": ("Interested in", {"", "package", "hourly", "unsure"}),
 }
 BOOL_FIELDS = {
@@ -116,8 +115,6 @@ def validate_intake(data):
 
     if v["spokenBefore"] is None:
         errors["spokenBefore"] = "Tell us whether you have spoken with us before."
-    if v["consultant"] is None:
-        v["consultant"] = "none"
     if v["plan"] is None:
         v["plan"] = ""
     if not v["agreeTerms"]:
@@ -130,13 +127,12 @@ def validate_intake(data):
 CHOICE_LABELS = {
     "adult": {"yes": "Yes", "no": "No — under 18"},
     "spokenBefore": {"yes": "Yes", "no": "No"},
-    "consultant": {"none": "No preference", "krissh": "Krissh", "arnav": "Arnav"},
     "plan": {"package": "Vita Prep Package", "hourly": "Hourly sessions", "unsure": "Not sure yet"},
 }
 
 
 def _display(key, value):
-    """Readable text for a stored value: "fall-2027" -> "Fall 2027", "arnav" -> "Arnav"."""
+    """Readable text for a stored value: "fall-2027" -> "Fall 2027", "hourly" -> "Hourly sessions"."""
     if key == "term" and isinstance(value, str):
         return "Not sure yet" if value == "unsure" else value.replace("-", " ").title()
     return CHOICE_LABELS.get(key, {}).get(value, value)

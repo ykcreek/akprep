@@ -20,7 +20,6 @@ export interface IntakeValues {
   schools: string
   extracurriculars: string
   spokenBefore: '' | 'yes' | 'no'
-  consultant: string
   plan: string
   notes: string
   agreeTerms: boolean
@@ -48,7 +47,6 @@ export const emptyIntake: IntakeValues = {
   schools: '',
   extracurriculars: '',
   spokenBefore: '',
-  consultant: 'none',
   plan: '',
   notes: '',
   agreeTerms: false,
@@ -72,12 +70,6 @@ export function upcomingTerms(count = 4, today = new Date()) {
   }
   return [...terms, { value: 'unsure', label: 'Not sure yet' }]
 }
-
-export const consultantChoices = [
-  { value: 'none', label: 'No preference' },
-  { value: 'krissh', label: 'Krissh' },
-  { value: 'arnav', label: 'Arnav' },
-]
 
 export const planOptions = [
   { value: 'package', label: 'Vita Prep Package (5 hours)' },
@@ -145,7 +137,6 @@ export const fieldOrder: (keyof IntakeValues)[] = [
   'schools',
   'extracurriculars',
   'spokenBefore',
-  'consultant',
   'plan',
   'notes',
   'guardianConsent',

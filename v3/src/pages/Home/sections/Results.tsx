@@ -4,13 +4,15 @@ import { site } from '@/shared/config/site'
 
 const acceptances = [
   { name: 'NYU Stern', src: images.schoolLogos.nyu },
-  { name: 'IU Kelley', src: images.schoolLogos.kelley },
-  { name: 'UVA', src: images.schoolLogos.uva },
-  { name: 'Purdue', src: images.schoolLogos.purdue },
-  { name: 'UPenn', src: images.schoolLogos.penn },
-  { name: 'UMass Amherst', src: images.schoolLogos.umass },
-  { name: 'UMich', src: images.schoolLogos.umich },
-  { name: 'Vanderbilt', src: images.schoolLogos.vanderbilt },
+  { name: 'IU Kelley School of Business', src: images.schoolLogos.kelley },
+  { name: 'University of Virginia', src: images.schoolLogos.uva },
+  { name: 'University of Michigan', src: images.schoolLogos.umich },
+  { name: 'Vanderbilt University', src: images.schoolLogos.vanderbilt },
+  { name: 'University of Chicago', src: images.schoolLogos.uchicago },
+  { name: 'UC Berkeley', src: images.schoolLogos.berkeley },
+  { name: 'Purdue University', src: images.schoolLogos.purdue },
+  { name: 'Isenberg School of Management', src: images.schoolLogos.isenberg },
+  { name: 'UMass Amherst', src: images.schoolLogos.umassAmherst },
 ]
 
 export function Results() {
