@@ -16,6 +16,9 @@ import Terms from '@/pages/Legal/Terms'
 import Accessibility from '@/pages/Legal/Accessibility'
 import StyleGuide from '@/pages/StyleGuide/StyleGuide'
 import NotFound from '@/pages/NotFound/NotFound'
+import ProductPage from '@/pages/Products/ProductPage'
+import ThankYou from '@/pages/Products/ThankYou'
+import EssayIntake from '@/pages/Products/EssayIntake'
 
 // Signed in
 import Client from '@/pages/Client/Client'
@@ -32,6 +35,9 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/home" element={<Home />} />
             <Route path="/about-us" element={<AboutUs />} />
+            <Route path="/resources/:id" element={<ProductPage />} />
+            <Route path="/thank-you/:id" element={<ThankYou />} />
+            <Route path="/essay-review/intake" element={<EssayIntake />} />
             <Route path="/faq" element={<FAQ />} />
             <Route path="/interest-form" element={<InterestForm />} />
             {features.accounts && <Route path="/login" element={<Login />} />}

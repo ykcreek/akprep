@@ -23,7 +23,7 @@ const faqs = [
       'We offer both hourly consulting and discounted starter packages. Payments are handled securely online before sessions commence, and you can add hours as needed throughout the cycle.',
   },
   {
-    question: 'What is your refund policy?',
+    question: 'What is your refund policy for coaching?',
     answer: (
       <Text>
         You can get a full refund if you ask within {legal.refundWindowDays} days of purchase and before your first
@@ -32,9 +32,36 @@ const faqs = [
     ),
   },
   {
+    question: 'Who are the guides and reviews for?',
+    answer:
+      'Transfer applicants. A School Teardown is for one target school, the Transfer Playbook covers the whole process, and Essay Review is for students who already have a draft.',
+  },
+  {
+    question: 'What is inside each one?',
+    answer: (
+      <Text>
+        Each product page lists its contents: <Link to="/resources/teardown-stern">School Teardown</Link>,{' '}
+        <Link to="/resources/playbook">Transfer Playbook</Link> and <Link to="/resources/essay-review">Essay Review</Link>.
+      </Text>
+    ),
+  },
+  {
+    question: 'What is the refund policy for guides and essay reviews?',
+    answer: 'We are still finalizing it, and will publish it before any of these go on sale.',
+  },
+  {
+    question: 'Is this safe to use?',
+    answer: (
+      <Text>
+        Yes, when used to learn. Never copy any essay, or part of one, into an application. Everything you submit must be
+        your own work. See our <Link to="/terms#academic-integrity">academic integrity terms</Link>.
+      </Text>
+    ),
+  },
+  {
     question: 'Can I transfer into schools other than NYU Stern?',
     answer:
-      'Absolutely. While our founders are at Stern, our systems are built for all elite institutions including Ivy League, T-20, and top-tier public universities like UC Berkeley or UMich.',
+      'Absolutely. While Vita Prep started at NYU Stern, our systems are built for all elite institutions including Ivy League, T-20, and top-tier public universities like UC Berkeley or UMich.',
   },
   {
     question: "What if I haven't decided which schools to apply to yet?",

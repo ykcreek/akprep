@@ -43,6 +43,9 @@ export { Accordion, type AccordionProps, type AccordionItem } from './Accordion/
 export { Embed, type EmbedProps } from './Embed/Embed'
 export { isEmbeddable } from '../utils/embed'
 
+export { EmailCapture, type EmailCaptureProps, type SignupSource } from './EmailCapture/EmailCapture'
+export { Testimonials, type Testimonial } from './Testimonials/Testimonials'
+
 // Data display
 export { Badge, type BadgeProps } from './Badge/Badge'
 export { DataField, DataList, type DataFieldProps, type DataListProps } from './DataField/DataField'

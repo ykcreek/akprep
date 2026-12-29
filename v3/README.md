@@ -56,6 +56,12 @@ v3 is hosted on Firebase Hosting (project `vitaprep-3cda2`). `firebase.json` set
 - **New external service** (API host, iframe, script). Add its origin to the Content-Security-Policy in `firebase.json`, or the browser will block it. The policy lists the backend URL explicitly, so update it if `VITE_API_URL` changes.
 - **Deploying by hand.** Run `npm run build && firebase deploy --only hosting` from `v3/`. You need a Firebase account with access to the project.
 
+## Products
+
+`src/shared/config/products.ts` holds each product's price, status and checkout link. `presale` shows a waitlist button; `live` with a real `url` shows checkout. Set `founding_open: false` once the founding copies have sold.
+
+Not connected yet: the email list, essay intake and file delivery. Point each checkout's redirect at `/thank-you/<product id>`, and serve paid files from the backend, never from `public/`.
+
 ## Feature switches
 
 `src/shared/config/features.ts` turns whole areas of the site on or off without deleting code.

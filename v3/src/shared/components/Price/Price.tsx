@@ -5,6 +5,8 @@ export interface PriceProps {
   currency?: string
   /** e.g. "/hour" */
   unit?: string
+  /** Regular price, shown struck through before `amount`. */
+  was?: number | string
   tone?: 'default' | 'primary'
   /** Show the currency symbol small and raised, like "$40". */
   smallCurrency?: boolean
@@ -12,7 +14,7 @@ export interface PriceProps {
 }
 
 /** Large price figure. */
-export function Price({ amount, currency = '$', unit, tone = 'default', smallCurrency = true, align = 'start' }: PriceProps) {
+export function Price({ amount, currency = '$', unit, was, tone = 'default', smallCurrency = true, align = 'start' }: PriceProps) {
   return (
     <p
       className={cx(
@@ -21,6 +23,13 @@ export function Price({ amount, currency = '$', unit, tone = 'default', smallCur
         align === 'center' && 'justify-center',
       )}
     >
+      {was !== undefined && (
+        <s className="mr-3 text-xl font-normal text-ink-muted">
+          <span className="sr-only">Regular price </span>
+          {currency}
+          {was}
+        </s>
+      )}
       <span className={cx('tracking-tighter', smallCurrency ? 'self-start text-2xl font-semibold' : 'text-5xl')}>
         {currency}
       </span>
