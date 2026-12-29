@@ -33,3 +33,24 @@ def send_intake_email(clean, summary, csv_bytes, csv_name):
     )
     msg.attach(csv_name, "text/csv", csv_bytes)
     mail.send(msg)
+
+
+def send_purchase_email(to, products, files):
+    """
+    Email a buyer the PDFs they paid for.
+    products: product names, for the message. files: (file name, bytes) pairs to attach.
+    """
+    names = ", ".join(_one_line(p) for p in products)
+    msg = Message(
+        subject="Your Vita Prep purchase",
+        recipients=[_one_line(to)],
+        body=(
+            "Hi,\n\n"
+            f"Thanks for your purchase. Your copy of {names} is attached to this email.\n\n"
+            "If something is missing or won't open, just reply to this email and we'll sort it out.\n\n"
+            "— Vita Prep"
+        ),
+    )
+    for file_name, data in files:
+        msg.attach(file_name, "application/pdf", data)
+    mail.send(msg)

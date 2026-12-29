@@ -43,7 +43,9 @@ app.config.update(
     MAIL_SUPPRESS_SEND=not send,
 )
 mail.init_app(app)
-CORS(app, origins=["http://localhost:5173", "http://localhost:5174"])
+LOCAL_SITES = ["http://localhost:5173", "http://localhost:5174"]
+app.config["ALLOWED_ORIGINS"] = LOCAL_SITES
+CORS(app, origins=LOCAL_SITES)
 app.register_blueprint(interest_form)
 
 

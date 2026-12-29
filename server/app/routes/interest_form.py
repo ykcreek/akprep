@@ -5,12 +5,14 @@ from flask import Blueprint, current_app, jsonify, request
 
 from app.utils.email_utils import send_intake_email
 from app.utils import sheets
+from app.utils.origins import reject_other_sites
 from app.utils.intake import intake_csv, intake_header, intake_row, intake_summary, validate_intake
 from app.utils.rate_limit import RateLimit, client_ip
 
 log = logging.getLogger(__name__)
 
 interest_form = Blueprint("interest-form", __name__, url_prefix="/interest-form")
+interest_form.before_request(reject_other_sites)
 
 MAX_BODY_BYTES = 32_000
 # 5 submissions per IP per 10 minutes

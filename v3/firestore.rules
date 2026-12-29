@@ -1,0 +1,14 @@
+rules_version = '2';
+
+// Browsers get no access to Firestore. Only the server reads and writes it, signed in
+// as its own Google service account, which these rules don't apply to.
+//
+// This also cuts off the v2 site's sign-in and portals, which read Firestore from the
+// browser. Publish it once v2 is retired:  firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -6,29 +6,18 @@ is no key file. To set up: share the sheet with that account as an Editor, turn 
 Google Sheets API in the Google Cloud project, and set INTAKE_SHEET_ID on Cloud Run.
 Rows go into the first tab; a header row is written first if the tab is empty.
 """
-import threading
 from urllib.parse import quote
 
-API = "https://sheets.googleapis.com/v4/spreadsheets"
-SCOPES = ["https://www.googleapis.com/auth/spreadsheets"]
+from app.utils import google_api
 
-_session = None
-_session_lock = threading.Lock()
+API = "https://sheets.googleapis.com/v4/spreadsheets"
+
 # Sheets we have already checked for a header row, so we only check once per instance
 _has_header = set()
 
 
 def _default_session():
-    """An HTTP session that adds the server's Google access token to each request."""
-    global _session
-    with _session_lock:
-        if _session is None:
-            import google.auth
-            from google.auth.transport.requests import AuthorizedSession
-
-            credentials, _ = google.auth.default(scopes=SCOPES)
-            _session = AuthorizedSession(credentials)
-        return _session
+    return google_api.session()
 
 
 def append_row(sheet_id, header, row, session=None):

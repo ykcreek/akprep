@@ -2,11 +2,16 @@ import os
 from dotenv import load_dotenv
 from flask_mail import Mail
 
+from app.utils.origins import allowed_origins
+
 load_dotenv()
 
 mail = Mail()
 
 def load_config(app):
+    # Websites allowed to call the interest form (see app/utils/origins.py)
+    app.config["ALLOWED_ORIGINS"] = allowed_origins()
+
     app.config["MAIL_SERVER"] = "smtp.gmail.com"
     app.config["MAIL_PORT"] = 587
     app.config["MAIL_USE_TLS"] = True
@@ -17,5 +22,15 @@ def load_config(app):
     app.config["INTAKE_NOTIFY_TO"] = os.getenv("INTAKE_NOTIFY_TO", "")
     # Google Sheet that collects every interest form (the long id in its URL). Optional.
     app.config["INTAKE_SHEET_ID"] = os.getenv("INTAKE_SHEET_ID", "")
+
+    # Selling PDFs through Stripe (see app/routes/stripe_webhook.py)
+    # A restricted key with read access to Checkout Sessions, Prices and Products
+    app.config["STRIPE_SECRET_KEY"] = os.getenv("STRIPE_SECRET_KEY", "")
+    # The webhook endpoint's signing secret, "whsec_..."
+    app.config["STRIPE_WEBHOOK_SECRET"] = os.getenv("STRIPE_WEBHOOK_SECRET", "")
+    # The private Cloud Storage bucket holding the PDFs
+    app.config["PDF_BUCKET"] = os.getenv("PDF_BUCKET", "")
+    # Firestore's project, if it isn't the one the server runs in
+    app.config["FIRESTORE_PROJECT_ID"] = os.getenv("FIRESTORE_PROJECT_ID", "")
 
     mail.init_app(app)
