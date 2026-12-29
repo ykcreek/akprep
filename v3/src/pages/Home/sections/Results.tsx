@@ -11,7 +11,6 @@ const acceptances = [
   { name: 'University of Chicago', src: images.schoolLogos.uchicago },
   { name: 'UC Berkeley', src: images.schoolLogos.berkeley },
   { name: 'Purdue University', src: images.schoolLogos.purdue },
-  { name: 'Isenberg School of Management', src: images.schoolLogos.isenberg },
   { name: 'UMass Amherst', src: images.schoolLogos.umassAmherst },
 ]
 

@@ -9,17 +9,20 @@ export interface LogoWallProps {
   logos: Logo[]
 }
 
-/** Grid of school logos — 2 per row on phones and tablets, 5 on wide screens; logos grow slightly on hover. */
+/**
+ * Wall of school logos — 2 per row on phones, 3 on tablets, 5 on wide screens. A short last row is
+ * centred rather than left-aligned, so any number of logos looks balanced. Logos grow slightly on hover.
+ */
 export function LogoWall({ logos }: LogoWallProps) {
   return (
-    <ul className="grid grid-cols-2 items-center justify-items-center gap-10 md:grid-cols-5 md:gap-12">
+    <ul className="flex flex-wrap items-center justify-center gap-x-[2.5rem] gap-y-[2rem] md:gap-x-[3rem] md:gap-y-[2.5rem]">
       {logos.map((logo) => (
-        <li key={logo.name} className="group flex h-24 w-full items-center justify-center md:h-30">
+        <li key={logo.name} className="group flex h-24 min-w-0 basis-[calc((100%-2.5rem)/2)] items-center justify-center sm:basis-[calc((100%-5rem)/3)] md:h-30 md:basis-[calc((100%-12rem)/5)]">
           <Image
             src={logo.src}
             alt={`${logo.name} logo`}
             fit="contain"
-            className="max-h-[70px] w-auto max-w-[160px] transition-transform duration-300 group-hover:scale-110 md:max-h-[90px] md:max-w-[170px]"
+            className="max-h-[70px] w-auto max-w-[min(160px,100%)] transition-transform duration-300 group-hover:scale-110 md:max-h-[90px] md:max-w-[170px]"
           />
         </li>
       ))}

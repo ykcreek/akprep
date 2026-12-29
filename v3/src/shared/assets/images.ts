@@ -24,7 +24,6 @@ export const images = {
     penn: `${base}/logos/penn.png`,
     purdue: `${base}/logos/purdue.png`,
     rutgers: `${base}/logos/rutgers.png`,
-    isenberg: `${base}/logos/umass.jpg`,
     umassAmherst: `${base}/logos/umass-amherst.png`,
     uchicago: `${base}/logos/uchicago.png`,
     berkeley: `${base}/logos/berkeley.png`,
