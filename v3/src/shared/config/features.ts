@@ -11,6 +11,13 @@ export const features = {
   accounts: false,
 
   /**
+   * The admin portal (/admin): school logos, Stripe products and checkout links, visitor and
+   * subscriber numbers. Sign-in is Google accounts on the server's ADMIN_EMAILS list. Separate
+   * from `accounts`, which is the student portal.
+   */
+  admin: true,
+
+  /**
    * Our own interest form instead of the embedded Google Form. It posts to the
    * backend's /interest-form/submit-form, which emails the founders a CSV.
    * The backend must be deployed with that endpoint before this goes live.

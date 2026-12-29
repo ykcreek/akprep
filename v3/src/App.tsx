@@ -24,9 +24,12 @@ import Unsubscribe from '@/pages/Unsubscribe/Unsubscribe'
 
 // Signed in
 import Client from '@/pages/Client/Client'
-import Dashboard from '@/pages/Admin/Dashboard'
-import Students from '@/pages/Admin/Students'
-import SiteEditor from '@/pages/Admin/SiteEditor'
+import AdminLogin from '@/pages/Admin/AdminLogin'
+import Overview from '@/pages/Admin/Overview'
+import Analytics from '@/pages/Admin/Analytics'
+import Products from '@/pages/Admin/Products'
+import Logos from '@/pages/Admin/Logos'
+import { AdminGate } from '@/shared/admin'
 
 export default function App() {
   return (
@@ -46,6 +49,7 @@ export default function App() {
             <Route path="/interest-form" element={<InterestForm />} />
             <Route path="/book" element={<Book />} />
             {features.accounts && <Route path="/login" element={<Login />} />}
+            {features.admin && <Route path="/admin/login" element={<AdminLogin />} />}
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/accessibility" element={<Accessibility />} />
@@ -63,18 +67,19 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Route>
 
-          {features.accounts && (
+          {features.admin && (
             <Route
               path="/admin"
               element={
-                <ProtectedRoute role="admin">
+                <AdminGate>
                   <AdminLayout />
-                </ProtectedRoute>
+                </AdminGate>
               }
             >
-              <Route index element={<Dashboard />} />
-              <Route path="students" element={<Students />} />
-              <Route path="site-editor" element={<SiteEditor />} />
+              <Route index element={<Overview />} />
+              <Route path="analytics" element={<Analytics />} />
+              <Route path="products" element={<Products />} />
+              <Route path="logos" element={<Logos />} />
             </Route>
           )}
         </Routes>

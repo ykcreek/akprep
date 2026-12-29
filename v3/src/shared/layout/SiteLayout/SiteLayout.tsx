@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { Header } from '../Header/Header'
 import { Footer } from '../Footer/Footer'
+import { trackVisit } from '@/shared/utils/trackVisit'
 
 /** Scroll to the top on page change, or to #section when the link has a hash. */
 function useScrollOnNavigate() {
@@ -18,6 +19,8 @@ function useScrollOnNavigate() {
 /** Frame for every public page: header, page content, footer. */
 export function SiteLayout() {
   useScrollOnNavigate()
+  // Once, on arrival: counts where the visit came from (see trackVisit)
+  useEffect(trackVisit, [])
 
   return (
     <>
