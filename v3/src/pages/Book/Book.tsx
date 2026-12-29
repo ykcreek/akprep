@@ -6,7 +6,7 @@ export default function Book() {
   const contact = <Link href={`mailto:${site.contactEmail}`}>{site.contactEmail}</Link>
 
   return (
-    <Section spacing="md" container="md">
+    <Section spacing="md" container="lg">
       <Stack gap={8}>
         <SectionHeader title="Book a Call" level={1} />
         <Text tone="secondary" align="center" measure>
@@ -14,8 +14,10 @@ export default function Book() {
           program is a good fit.
         </Text>
 
-        <Card padding={0} className="overflow-hidden">
-          <Embed src={site.embeds.bookingCalendarEmbed} title={`Book a call with ${site.name}`} height={760} />
+        {/* Cal.com centres its calendar in the frame, so the frame is sized to fit it: stacked on small
+            screens (scrolls inside), side by side from md (900px) up */}
+        <Card padding={0} className="h-[1000px] overflow-hidden md:h-[600px]">
+          <Embed src={site.embeds.bookingCalendarEmbed} title={`Book a call with ${site.name}`} />
         </Card>
 
         {/* Notice at collection: who handles the details they enter */}
