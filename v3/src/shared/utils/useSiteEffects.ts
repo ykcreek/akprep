@@ -4,8 +4,7 @@ const ITEMS = '.card, [data-reveal-item]'
 
 /**
  * The public site's motion (styles in styles/effects.css):
- * - sections (and blocks marked data-reveal) below the fold fade and rise into view as they're scrolled to, their cards one after another;
- * - lifting cards get a soft spotlight that follows the pointer.
+ * - sections (and blocks marked data-reveal) below the fold fade and rise into view as they're scrolled to, their cards one after another.
  * Sections already on screen when a page opens are left alone, so nothing flashes. Skipped entirely
  * when the OS asks for reduced motion.
  */
@@ -51,21 +50,10 @@ export function useSiteEffects() {
     const changes = new MutationObserver(later)
     changes.observe(main, { childList: true, subtree: true })
 
-    // One listener for every card's spotlight
-    const spotlight = (e: PointerEvent) => {
-      const card = (e.target as Element | null)?.closest?.<HTMLElement>('.card-lift')
-      if (!card) return
-      const box = card.getBoundingClientRect()
-      card.style.setProperty('--spot-x', `${e.clientX - box.left}px`)
-      card.style.setProperty('--spot-y', `${e.clientY - box.top}px`)
-    }
-    main.addEventListener('pointermove', spotlight, { passive: true })
-
     return () => {
       cancelAnimationFrame(frame)
       observer.disconnect()
       changes.disconnect()
-      main.removeEventListener('pointermove', spotlight)
     }
   }, [])
 }

@@ -14,7 +14,7 @@ export function Feature({ title, children, className }: FeatureProps) {
   return (
     <div
       className={cx(
-        'flex flex-col gap-1 border-t border-line-subtle pt-4 text-left transition-colors duration-300 hover:border-primary md:border-t-0 md:border-l-2 md:pt-0 md:pl-4',
+        'flex flex-col gap-1 border-t border-line-subtle pt-4 text-left md:border-t-0 md:border-l-2 md:pt-0 md:pl-4',
         className,
       )}
     >

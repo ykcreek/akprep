@@ -209,12 +209,12 @@
   box-shadow: var(--shadow-sm);
 }
 
-/* Lifts and outlines in purple on hover */
+/* Lifts a little on hover (no colour change) */
 @utility card-lift {
-  transition: transform 300ms ease, border-color 300ms ease;
+  transition: transform 300ms ease, box-shadow 300ms ease;
   &:hover {
-    transform: translateY(-5px);
-    border-color: var(--color-primary);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
   }
 }
 
