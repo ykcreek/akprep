@@ -12,6 +12,10 @@
   @variant sm {
     padding-inline: --spacing(6);
   }
+  /* More breathing room on tablets and small laptops; wide screens centre the content anyway */
+  @variant md {
+    padding-inline: --spacing(10);
+  }
 }
 
 /* Vertical rhythm for page sections */
