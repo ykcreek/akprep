@@ -1,0 +1,22 @@
+# Files `gcloud run deploy --source server` does not upload.
+# Same list as .dockerignore — keep the two in step.
+
+.env
+*.env
+.env.*
+*serviceAccountKey*.json
+
+venv/
+.venv*/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+tests/
+requirements-dev.txt
+dev_interest_form.py
+
+.git/
+.gitignore
+.vscode/
+.DS_Store
