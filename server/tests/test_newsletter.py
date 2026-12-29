@@ -123,14 +123,20 @@ def test_test_copy_goes_only_to_you(run):
     assert run.store.docs == {}  # a test doesn't count as sending the campaign
 
 
-@pytest.mark.parametrize("missing", ["MAILING_ADDRESS", "UNSUBSCRIBE_SECRET"])
-def test_refuses_without_required_settings(run, missing):
-    del run.settings[missing]
+def test_refuses_without_unsubscribe_links(run):
+    del run.settings["UNSUBSCRIBE_SECRET"]
     with pytest.raises(SystemExit):
         run("--send")
+
+
+def test_sends_without_an_address_but_reminds(run):
+    del run.settings["MAILING_ADDRESS"]
+    sent, out = run("--send")
+    assert len(sent) == 3 and "Reminder: MAILING_ADDRESS isn't set" in out
+    assert "Vita Prep," not in sent[0].body and "/unsubscribe?u=" in sent[0].body
 
 
 def test_test_copy_works_before_the_address_is_set(run):
     del run.settings["MAILING_ADDRESS"]
     sent, out = run("--test-to", "me@example.com")
-    assert len(sent) == 1 and "MAILING_ADDRESS isn't set" in out
+    assert len(sent) == 1 and "Reminder: MAILING_ADDRESS isn't set" in out

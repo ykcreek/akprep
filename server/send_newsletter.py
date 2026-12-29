@@ -121,11 +121,9 @@ def main():
     with app.app_context():
         if not app.config["UNSUBSCRIBE_SECRET"]:
             sys.exit("UNSUBSCRIBE_SECRET isn't set on the server, so there would be no unsubscribe links. Not sending.")
-        no_address = not app.config["MAILING_ADDRESS"]
-        if no_address and args.send:
-            sys.exit("MAILING_ADDRESS isn't set on the server. US law requires it in newsletters. Not sending.")
-        if no_address:
-            print("Note: MAILING_ADDRESS isn't set, so the footer has no postal address. --send will refuse until it is.\n")
+        if not app.config["MAILING_ADDRESS"]:
+            print("Reminder: MAILING_ADDRESS isn't set, so the footer has no postal address. US law (CAN-SPAM)\n"
+                  "requires one in marketing email; add it on the server before sending widely.\n")
 
         if args.test_to:
             with mail.connect() as conn:

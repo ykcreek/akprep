@@ -71,7 +71,7 @@ If a delivery fails (file missing, email down), the server answers Stripe with a
 
 `send_newsletter.py` emails everyone on the list (the "Email list" tab), skipping anyone who unsubscribed. Each email gets the person's own unsubscribe link, Gmail's one-click Unsubscribe button, and our mailing address, which US law (CAN-SPAM) requires in marketing email.
 
-It needs two server settings: `UNSUBSCRIBE_SECRET` (a secret, signs the links) and `MAILING_ADDRESS` (a postal address or PO box). It refuses to send without them.
+It needs `UNSUBSCRIBE_SECRET` (signs the links) and refuses to send without it. `MAILING_ADDRESS` (a postal address or PO box) should be set too: US law requires one in marketing email. Without it the script still sends, and prints a reminder.
 
 One-time setup, from `server/` with the requirements installed:
 
