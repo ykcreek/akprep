@@ -2,16 +2,19 @@ import { loadAdminSession } from '@/shared/admin/session'
 import { env } from '@/shared/config/env'
 
 const SENT = 'vitaprep.visit'
+const LIVE_HOSTS = ['vitaprep.org', 'www.vitaprep.org']
 
 /**
  * Counts this visit once (per browser tab session) for the admin portal's Analytics: the page it
  * landed on, the site that sent it (host name only) and any utm_ tags on the link. No cookies,
  * nothing that identifies the visitor; the server only adds 1 to that day's counters.
- * Skipped in development, on admin pages, for signed-in admins, and when the browser asks not to be tracked.
+ * Only on vitaprep.org (not in development, on staging or previews); skipped on admin pages, for signed-in admins, and when the browser asks not to be tracked.
  */
 export function trackVisit() {
   try {
-    if (import.meta.env.DEV || sessionStorage.getItem(SENT) || window.location.pathname.startsWith('/admin')) return
+    // Only the real site: staging and previews are people testing, and would muddy the numbers
+    if (!LIVE_HOSTS.includes(window.location.hostname)) return
+    if (sessionStorage.getItem(SENT) || window.location.pathname.startsWith('/admin')) return
     const nav = navigator as Navigator & { globalPrivacyControl?: boolean }
     if (nav.doNotTrack === '1' || nav.globalPrivacyControl || loadAdminSession()) return
     sessionStorage.setItem(SENT, '1')
