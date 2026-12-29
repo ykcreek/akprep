@@ -71,7 +71,7 @@ export default function ProductPage() {
               </Text>
             )}
 
-            <Text size="xs" tone="muted">
+            <Text size="xs" tone="muted" italic>
               {learningOnly} See our <Link to="/terms">Terms</Link> and <Link to="/privacy">Privacy Policy</Link>.
             </Text>
           </Stack>

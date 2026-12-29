@@ -1,4 +1,4 @@
-import { Card, Eyebrow, Grid, Heading, Link, List, ListItem, Price, Section, SectionHeader, Stack, Text } from '@/shared/components'
+import { Card, EmailCapture, Eyebrow, Grid, Heading, Link, List, ListItem, Price, Section, SectionHeader, Split, Stack, Text } from '@/shared/components'
 import { isFounding, isOnSale, learningOnly, products } from '@/shared/config/products'
 
 const cards = [
@@ -74,7 +74,24 @@ export function Resources() {
             )
           })}
         </Grid>
-        <Text size="xs" tone="muted" align="center">
+        {/* The free first step, for anyone not ready to buy; the hero's checklist button jumps here */}
+        <Card id="free-checklist" padding={8} className="scroll-mt-24 md:p-10">
+          <Split ratio="equal" gap={8}>
+            <Stack gap={3} className="text-center md:text-left">
+              <Eyebrow>Free</Eyebrow>
+              <Heading level={3} size="lg">
+                {products.checklist.name}
+              </Heading>
+              <Text tone="secondary">
+                Not sure where to start? Get the month-by-month checklist of what to do and when, free by email.
+              </Text>
+            </Stack>
+            <Stack className="mx-auto w-full max-w-[26rem] md:mx-0 md:max-w-none">
+              <EmailCapture source="router" cta={products.checklist.cta} />
+            </Stack>
+          </Split>
+        </Card>
+        <Text size="2xs" tone="muted" align="center" italic>
           {learningOnly}
         </Text>
       </Stack>

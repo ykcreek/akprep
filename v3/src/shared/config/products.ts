@@ -119,7 +119,8 @@ export const products: Record<ProductId, Product> = {
     price_usd: site.pricing.packagePrice,
     status: 'live',
     cta: 'Book a call',
-    url: site.embeds.bookingCalendar,
+    /** The interest form comes first; submitting it opens the booking calendar (/book) */
+    url: '/interest-form',
     audience: 'Applicants who want personal help from start to finish.',
     format: `${site.pricing.packageHours} hours of 1:1 help`,
     includes: [],

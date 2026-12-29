@@ -12,6 +12,7 @@ export const site = {
 
   /** Stripe Payment Links (public checkout pages — safe to ship in the frontend) */
   payments: {
+    /** Not linked anywhere for now: the 1:1 package is paid for after the intro call */
     package: 'https://buy.stripe.com/14AaEXdqw12p40d5yB18c04',
   },
 
@@ -19,7 +20,9 @@ export const site = {
   embeds: {
     interestForm:
       'https://docs.google.com/forms/d/e/1FAIpQLSfnJkY0IqROOqFqPGpUpQWTioM6He9EqT9sBfAQ-X_fO-yhkA/viewform?embedded=true',
-    bookingCalendar: 'https://cal.com/vita-prep-cb06c0/intro-call',
+    bookingCalendar: 'https://cal.com/vita-prep/vitaprep-intro-call',
+    /** The same booking page in Cal.com's embed mode, shown on /book */
+    bookingCalendarEmbed: 'https://cal.com/vita-prep/vitaprep-intro-call?embed=true',
   },
 
   pricing: {

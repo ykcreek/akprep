@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
-import { CircleCheck } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 import {
   Alert,
   Button,
@@ -10,7 +10,6 @@ import {
   Fieldset,
   Form,
   Grid,
-  Heading,
   Honeypot,
   Input,
   Link,
@@ -31,6 +30,7 @@ import {
   type IntakeValues,
 } from './intake'
 import { submitIntake } from './submitIntake'
+import type { BookingState } from '@/pages/Book/Book'
 
 const terms = upcomingTerms()
 
@@ -38,7 +38,7 @@ const terms = upcomingTerms()
 export function IntakeForm() {
   const [values, setValues] = useState<IntakeValues>(emptyIntake)
   const [errors, setErrors] = useState<IntakeErrors>({})
-  const [submitted, setSubmitted] = useState(false)
+  const navigate = useNavigate()
   const [sending, setSending] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
 
@@ -82,8 +82,13 @@ export function IntakeForm() {
     setSending(false)
 
     if (result.ok) {
-      setSubmitted(true)
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      // Next step: pick a time. Name and email go along so the calendar can fill them in.
+      const state: BookingState = {
+        name: `${values.firstName.trim()} ${values.lastName.trim()}`.trim(),
+        email: values.email.trim(),
+      }
+      navigate('/book', { state })
+      window.scrollTo({ top: 0 })
       return
     }
     setSubmitError(result.message)
@@ -91,29 +96,6 @@ export function IntakeForm() {
       setErrors(result.errors)
       focusFirstError(result.errors)
     }
-  }
-
-  if (submitted) {
-    return (
-      <Card padding={10} className="text-center">
-        <Stack gap={4} align="center">
-          <CircleCheck size={48} aria-hidden="true" className="text-success" />
-          <Heading level={2} size="2xl">
-            Thanks, {values.firstName.trim()}!
-          </Heading>
-          <Text tone="secondary" measure align="center">
-            We’ve got your answers. A founder will read them and email you at{' '}
-            <Text as="strong" weight="semibold">
-              {values.email.trim()}
-            </Text>{' '}
-            within a few days.
-          </Text>
-          <Text size="sm" tone="muted" align="center">
-            Questions in the meantime? Email <Link href={`mailto:${site.contactEmail}`}>{site.contactEmail}</Link>.
-          </Text>
-        </Stack>
-      </Card>
-    )
   }
 
   return (

@@ -27,7 +27,7 @@ export function Process() {
         <Timeline steps={steps} background="surface" />
         <Stack gap={8} align="center">
           <Divider />
-          <Text size="xs" tone="muted" align="center" italic className="max-w-[550px]">
+          <Text size="2xs" tone="muted" align="center" italic className="mx-auto max-w-[50rem]">
             {site.disclaimer}
           </Text>
         </Stack>
