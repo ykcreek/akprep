@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Alert, Button, Card, Field, Grid, Heading, Input, Select, Stack, Text } from '@/shared/components'
-import { CopyField, DailyBars, RankedBars, landingName, sourceName, useAdminQuery, type VisitSummary } from '@/shared/admin'
+import { CopyField, DailyBars, RankedBars, SourceDonut, landingName, sourceName, useAdminQuery, type VisitSummary } from '@/shared/admin'
 import { AdminPage } from '@/shared/layout/AdminLayout/AdminPage'
 
 const RANGES = [7, 30, 90]
@@ -112,15 +112,36 @@ export default function Analytics() {
         </Stack>
       </Card>
 
-      <Grid columns={3} gap={6}>
-        <Card padding={8}>
+      <Card padding={8}>
+        <Grid columns={2} gap={10}>
           <Stack gap={5}>
-            <Heading level={2} size="lg">
-              Sources
-            </Heading>
-            {data && <RankedBars rows={data.source} format={sourceName} empty="No visits yet." />}
+            <Stack gap={1}>
+              <Heading level={2} size="lg">
+                Where visitors came from
+              </Heading>
+              <Text size="sm" tone="secondary">
+                A tracked link’s tag if it had one, otherwise the site that sent them.
+              </Text>
+            </Stack>
+            {data && (
+              <SourceDonut rows={data.source} format={sourceName} label={`Sources, last ${days} days`} empty="No visits yet." />
+            )}
           </Stack>
-        </Card>
+          <Stack gap={5}>
+            <Stack gap={1}>
+              <Heading level={2} size="lg">
+                Referring sites
+              </Heading>
+              <Text size="sm" tone="secondary">
+                The exact sites that linked here. Some apps don’t say, so those visits count as direct.
+              </Text>
+            </Stack>
+            {data && <RankedBars rows={data.referrer ?? []} empty="No visits from other sites yet." limit={6} />}
+          </Stack>
+        </Grid>
+      </Card>
+
+      <Grid columns={2} gap={6}>
         <Card padding={8}>
           <Stack gap={5}>
             <Heading level={2} size="lg">

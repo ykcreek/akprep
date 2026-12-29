@@ -210,12 +210,33 @@ def test_visit_landing_and_counters():
     assert found == {("total",): 1, ("source", "linkedin"): 1, ("landing", "faq"): 1, ("campaign", "krissh-post-1"): 1}
 
 
+@pytest.mark.parametrize(
+    "ref, expected",
+    [
+        ("www.LinkedIn.com", "linkedin.com"),
+        ("news.ycombinator.com", "news.ycombinator.com"),
+        ("", ""),
+        ("vitaprep.org", ""),
+        ("www.vitaprep.org", ""),
+        ("localhost", ""),
+        ("not a host!", ""),
+        ("a`b.com", ""),
+        ("x" * 90 + ".com", ""),
+    ],
+)
+def test_visit_referrer(ref, expected):
+    assert visits.referrer(ref) == expected
+    if expected:
+        assert visits.counters("", "", ref, "/")[("referrer", expected)] == 1
+
+
 def test_visit_route_counts_and_skips_bots(app, client):
     body = json.dumps({"path": "/", "ref": "www.linkedin.com", "utm_source": "", "utm_campaign": ""})
     browser = {"Origin": SITE, "User-Agent": "Mozilla/5.0", "Content-Type": "text/plain"}
     assert client.post("/site/visit", data=body, headers=browser).status_code == 204
     (collection, day, counters), = app.store.increments
     assert collection == "visits" and counters[("source", "linkedin")] == 1
+    assert counters[("referrer", "linkedin.com")] == 1
     client.post("/site/visit", data=body, headers={**browser, "User-Agent": "Googlebot/2.1"})
     client.post("/site/visit", data="not json", headers=browser)
     assert len(app.store.increments) == 1

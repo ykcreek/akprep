@@ -4,6 +4,7 @@ export interface VisitSummary {
   days: { date: string; total: number; sources: Record<string, number> }[]
   total: number
   source: { name: string; count: number }[]
+  referrer?: { name: string; count: number }[]
   campaign: { name: string; count: number }[]
   landing: { name: string; count: number }[]
 }
