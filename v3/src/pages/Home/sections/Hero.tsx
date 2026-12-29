@@ -49,9 +49,6 @@ export function Hero() {
                     {f.name}
                   </Eyebrow>
                   <Text as="span" size="sm" tone="primary" italic>
-                    NYU Stern Class 2028
-                  </Text>
-                  <Text as="span" size="sm" tone="muted">
                     {f.role}
                   </Text>
                 </Stack>
