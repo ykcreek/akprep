@@ -34,7 +34,7 @@ const founders = [
 export default function AboutUs() {
   return (
     <>
-      <Section spacing="lg" container="md">
+      <Section spacing="lg">
         <Stack gap={12}>
           <SectionHeader title="Our Story" level={1} />
           <Stack gap={6}>
