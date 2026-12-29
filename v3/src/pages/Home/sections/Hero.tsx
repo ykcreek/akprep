@@ -9,6 +9,11 @@ const features = [
   { title: 'Guidance', text: 'Full support from submission to acceptance.' },
 ]
 
+const founders = [
+  { name: 'Krissh Kolhatkar', photo: images.team.krissh, role: 'Founder' },
+  { name: 'Arnav Raghuvanshi', photo: images.team.arnav, role: 'Former Co-Founder' },
+]
+
 export function Hero() {
   return (
     <Section spacing="lg">
@@ -35,17 +40,25 @@ export function Hero() {
           </Grid>
         </Stack>
 
-        <Stack gap={3} className="mx-auto w-full max-w-[28rem]">
-          <Image src={images.team.krissh} alt="Krissh Kolhatkar" ratio="4/3" radius="sm" elevated priority />
-          <Stack gap={0} className="text-center">
-            <Eyebrow tone="default" size="sm" className="tracking-wide">
-              Krissh Kolhatkar
-            </Eyebrow>
-            <Text as="span" size="sm" tone="primary" italic>
-              NYU Stern Class 2028
-            </Text>
-          </Stack>
-        </Stack>
+        {/* Both founders side by side, even on phones */}
+        <Grid columns={2} respond="fixed" gap={5} className="mx-auto w-full max-w-[34rem] items-start">
+          {founders.map((f) => (
+            <Stack key={f.name} gap={3}>
+              <Image src={f.photo} alt={f.name} ratio="4/3" radius="sm" elevated priority />
+              <Stack gap={0} className="text-center">
+                <Eyebrow tone="default" size="sm" className="tracking-wide">
+                  {f.name}
+                </Eyebrow>
+                <Text as="span" size="sm" tone="primary" italic>
+                  NYU Stern Class 2028
+                </Text>
+                <Text as="span" size="sm" tone="muted">
+                  {f.role}
+                </Text>
+              </Stack>
+            </Stack>
+          ))}
+        </Grid>
       </Split>
     </Section>
   )

@@ -4,6 +4,7 @@ import { images } from '@/shared/assets/images'
 const founders = [
   {
     name: 'Krissh Kolhatkar',
+    role: 'Founder',
     school: 'NYU Stern',
     photo: images.team.krissh,
     story: [
