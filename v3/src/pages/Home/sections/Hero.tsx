@@ -1,4 +1,4 @@
-import { EmailCapture, Eyebrow, Feature, Grid, Heading, Image, Section, Split, Stack, Text } from '@/shared/components'
+import { Eyebrow, Feature, Grid, Heading, Image, Link, Section, Split, Stack, Text } from '@/shared/components'
 import { images } from '@/shared/assets/images'
 import { products } from '@/shared/config/products'
 
@@ -28,9 +28,14 @@ export function Hero() {
                 We help students craft standout transfer applications with proven, student-led systems.
               </Text>
             </Stack>
-            <Stack gap={2} className="mx-auto w-full max-w-[28rem] md:mx-0">
-              <Text weight="semibold">Free: the Transfer Application Timeline Checklist</Text>
-              <EmailCapture source="hero" cta={products.checklist.cta} />
+            {/* Two next steps: a call (interest form first), or the free checklist further down the page */}
+            <Stack direction="row" gap={3} wrap justify="center" className="mx-auto w-full max-w-[26rem] sm:max-w-none md:justify-start">
+              <Link to={products['one-on-one'].url} variant="primary" size="lg" className="w-full sm:w-auto">
+                Book a free call
+              </Link>
+              <Link to="/#free-checklist" variant="secondary" size="lg" className="w-full sm:w-auto">
+                {products.checklist.cta}
+              </Link>
             </Stack>
           </Stack>
 

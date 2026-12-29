@@ -9,7 +9,7 @@ export default function InterestForm() {
       <Stack gap={8}>
         <SectionHeader title="Interest Form" level={1} />
         <Text tone="secondary" align="center" measure>
-          Tell us about yourself and your goals. We review every submission and will reach out by email.
+          Tell us about yourself and your goals. Once you submit, you’ll pick a time for a free intro call.
         </Text>
 
         {features.nativeInterestForm ? (
