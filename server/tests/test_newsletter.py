@@ -128,3 +128,9 @@ def test_refuses_without_required_settings(run, missing):
     del run.settings[missing]
     with pytest.raises(SystemExit):
         run("--send")
+
+
+def test_test_copy_works_before_the_address_is_set(run):
+    del run.settings["MAILING_ADDRESS"]
+    sent, out = run("--test-to", "me@example.com")
+    assert len(sent) == 1 and "MAILING_ADDRESS isn't set" in out
