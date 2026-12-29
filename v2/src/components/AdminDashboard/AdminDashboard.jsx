@@ -112,7 +112,7 @@ export default function AdminDashboard() {
                 />
               ) : (
                 <iframe 
-                  src="https://mail.google.com/mail/u/0/?view=cm&fs=1&to=service.vitaprep@gmail.com" 
+                  src="https://mail.google.com/mail/u/0/?view=cm&fs=1&to=vitaprep.service@gmail.com" 
                   title="Gmail"
                   className="admin-iframe"
                 />

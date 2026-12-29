@@ -1,7 +1,7 @@
 /** Site-wide copy, contact details, legal settings and navigation. */
 export const site = {
   name: 'Vita Prep',
-  contactEmail: 'service.vitaprep@gmail.com',
+  contactEmail: 'vitaprep.service@gmail.com',
 
   disclaimer:
     'Vita Prep provides advising and coaching only; we do not guarantee admission to any institution. Individual results vary.',

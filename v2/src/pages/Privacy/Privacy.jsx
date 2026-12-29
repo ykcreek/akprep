@@ -60,7 +60,7 @@ export default function Privacy() {
         </section>
 
         <footer className="privacy-footer">
-          <p>Inquiries regarding privacy compliance: <strong>service.vitaprep@gmail.com</strong></p>
+          <p>Inquiries regarding privacy compliance: <strong>vitaprep.service@gmail.com</strong></p>
         </footer>
       </div>
     </div>
