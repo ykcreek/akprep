@@ -1,8 +1,8 @@
 """
 Run only the interest-form endpoint locally, for testing the v3 form end to end.
 
-The full app (run.py) connects to Firestore on startup and needs Google credentials;
-this doesn't. By default emails are printed here instead of sent.
+Unlike run.py, emails are printed here instead of sent (unless --send),
+and the browser is only allowed in from the local v3 dev server.
 
     python dev_interest_form.py          # print emails to this terminal
     python dev_interest_form.py --send   # really send, using EMAIL_ADDRESS / EMAIL_PASSWORD from server/.env
@@ -15,7 +15,6 @@ import sys
 from dotenv import load_dotenv
 
 load_dotenv()
-os.environ.setdefault("API_KEY", "local-dev")  # other routes read this when the package loads
 
 from flask import Flask  # noqa: E402
 from flask_cors import CORS  # noqa: E402
