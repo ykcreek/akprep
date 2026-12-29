@@ -91,7 +91,7 @@ export function Resources() {
             </Stack>
           </Split>
         </Card>
-        <Text size="xs" tone="muted" align="center">
+        <Text size="2xs" tone="muted" align="center" italic>
           {learningOnly}
         </Text>
       </Stack>

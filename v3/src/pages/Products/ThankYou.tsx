@@ -54,7 +54,7 @@ export default function ThankYou() {
                 </Text>
               </>
             )}
-            <Text size="xs" tone="muted">
+            <Text size="xs" tone="muted" italic>
               {learningOnly}
             </Text>
           </Stack>

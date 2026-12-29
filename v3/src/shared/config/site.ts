@@ -12,6 +12,7 @@ export const site = {
 
   /** Stripe Payment Links (public checkout pages — safe to ship in the frontend) */
   payments: {
+    /** Not linked anywhere for now: the 1:1 package is paid for after the intro call */
     package: 'https://buy.stripe.com/14AaEXdqw12p40d5yB18c04',
   },
 

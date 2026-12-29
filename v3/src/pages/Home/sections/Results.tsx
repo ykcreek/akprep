@@ -21,7 +21,7 @@ export function Results() {
         <SectionHeader eyebrow="Proven Results" title="Our Community of Acceptances" lines={false} />
         <LogoWall logos={acceptances} />
         {/* Logos must never appear without this — avoids implying the schools endorse us */}
-        <Text size="2xs" tone="muted" align="center" className="mx-auto max-w-[50rem]">
+        <Text size="2xs" tone="muted" align="center" italic className="mx-auto max-w-[50rem]">
           {site.affiliationDisclaimer}
         </Text>
       </Stack>
