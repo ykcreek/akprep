@@ -19,6 +19,7 @@ import NotFound from '@/pages/NotFound/NotFound'
 import ProductPage from '@/pages/Products/ProductPage'
 import ThankYou from '@/pages/Products/ThankYou'
 import EssayIntake from '@/pages/Products/EssayIntake'
+import Book from '@/pages/Book/Book'
 import Unsubscribe from '@/pages/Unsubscribe/Unsubscribe'
 
 // Signed in
@@ -43,6 +44,7 @@ export default function App() {
             <Route path="/unsubscribe/:code" element={<Unsubscribe />} />
             <Route path="/faq" element={<FAQ />} />
             <Route path="/interest-form" element={<InterestForm />} />
+            <Route path="/book" element={<Book />} />
             {features.accounts && <Route path="/login" element={<Login />} />}
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />

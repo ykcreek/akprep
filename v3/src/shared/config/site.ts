@@ -20,6 +20,8 @@ export const site = {
     interestForm:
       'https://docs.google.com/forms/d/e/1FAIpQLSfnJkY0IqROOqFqPGpUpQWTioM6He9EqT9sBfAQ-X_fO-yhkA/viewform?embedded=true',
     bookingCalendar: 'https://cal.com/vita-prep/vitaprep-intro-call',
+    /** The same booking page in Cal.com's embed mode, shown on /book */
+    bookingCalendarEmbed: 'https://cal.com/vita-prep/vitaprep-intro-call?embed=true',
   },
 
   pricing: {

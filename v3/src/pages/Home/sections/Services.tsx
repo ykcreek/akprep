@@ -43,7 +43,7 @@ export function Services() {
                 <Link href={site.payments.package} target="_self" variant="dark" size="lg" fullWidth>
                   Get Started
                 </Link>
-                <Link href={products['one-on-one'].url} variant="secondary" size="lg" fullWidth>
+                <Link to={products['one-on-one'].url} variant="secondary" size="lg" fullWidth>
                   {products['one-on-one'].cta}
                 </Link>
                 {/* Key purchase terms shown before payment, not only in the Terms page */}
