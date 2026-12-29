@@ -1,6 +1,8 @@
+import { useEffect, useState } from 'react'
 import { Accordion, Card, Eyebrow, Heading, Link, Section, SectionHeader, Split, Stack, Text } from '@/shared/components'
 import { products } from '@/shared/config/products'
 import { site } from '@/shared/config/site'
+import { cx } from '@/shared/utils/cx'
 
 /** Questions in groups, each with its own heading and a jump link in the side panel. */
 const groups = [
@@ -94,7 +96,31 @@ const groups = [
   },
 ]
 
+/** The group currently at the top of the screen, so the side menu can highlight it. */
+function useActiveGroup() {
+  const [active, setActive] = useState(groups[0].id)
+  useEffect(() => {
+    const update = () => {
+      // The last group whose heading has scrolled past the sticky header (plus a little room)
+      let current = groups[0].id
+      for (const g of groups) {
+        const el = document.getElementById(g.id)
+        if (el && el.getBoundingClientRect().top <= 140) current = g.id
+      }
+      // At the very bottom the last group may never reach the top: treat it as current
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = groups.at(-1)!.id
+      setActive(current)
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
+  return [active, setActive] as const
+}
+
 export default function FAQ() {
+  const [active, setActive] = useActiveGroup()
+
   return (
     <Section spacing="lg">
       <Stack gap={12}>
@@ -118,22 +144,37 @@ export default function FAQ() {
             ))}
           </Stack>
 
-          <Stack gap={8} className="md:sticky md:top-24">
-            <Stack as="nav" gap={3} aria-label="FAQ sections" className="hidden md:flex">
+          {/* Side menu: a rail of jump links with the current group highlighted, then a small contact card */}
+          <Stack gap={10} className="md:sticky md:top-28">
+            <Stack as="nav" gap={4} aria-label="FAQ sections" className="hidden md:flex">
               <Eyebrow>On this page</Eyebrow>
-              {groups.map((g) => (
-                <Link key={g.id} to={`/faq#${g.id}`} variant="subtle">
-                  {g.title}
-                </Link>
-              ))}
+              <Stack gap={0} className="border-l border-line">
+                {groups.map((g) => (
+                  <Link
+                    key={g.id}
+                    to={`/faq#${g.id}`}
+                    variant="plain"
+                    onClick={() => setActive(g.id)}
+                    aria-current={active === g.id ? 'location' : undefined}
+                    className={cx(
+                      '-ml-px border-l-2 py-2 pl-4 transition-colors duration-200',
+                      active === g.id
+                        ? 'border-primary font-semibold text-primary'
+                        : 'border-transparent text-ink-secondary hover:border-line-strong hover:text-ink',
+                    )}
+                  >
+                    {g.title}
+                  </Link>
+                ))}
+              </Stack>
             </Stack>
-            <Card tone="surface" padding={8}>
-              <Stack gap={4}>
-                <Heading level={2} size="lg">
+            <Card padding={6}>
+              <Stack gap={3}>
+                <Heading level={2} size="md">
                   Still have questions?
                 </Heading>
-                <Text tone="secondary">
-                  Tell us about your plans and book a free intro call, or email us at{' '}
+                <Text size="sm" tone="secondary">
+                  Book a free intro call, or email us at{' '}
                   <Link href={`mailto:${site.contactEmail}`}>{site.contactEmail}</Link>.
                 </Text>
                 <Link to={products['one-on-one'].url} variant="dark" size="lg" fullWidth>
