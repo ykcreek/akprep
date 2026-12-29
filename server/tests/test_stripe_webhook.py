@@ -14,7 +14,7 @@ from flask import Flask
 from app.config import mail
 from app.routes import stripe_webhook as route
 from app.utils import deliveries
-from app.utils.stripe_products import BadPdfName, PdfItem, pdf_items
+from app.utils.stripe_products import BadPdfName, Contents, PdfItem, contents
 
 SECRET = "whsec_test_secret"
 PDF = b"%PDF-1.7 essay"
@@ -75,12 +75,13 @@ def setup(monkeypatch):
         STRIPE_SECRET_KEY="rk_test_x",
         STRIPE_WEBHOOK_SECRET=SECRET,
         PDF_BUCKET="vitaprep-pdfs",
+        SITE_URL="https://vitaprep.org",
     )
     mail.init_app(app)
     app.register_blueprint(route.stripe_webhook)
 
     state = SimpleNamespace(
-        items=[PdfItem(product="Why NYU Essay", file="essays/why-nyu.pdf")],
+        bought=Contents(pdfs=[PdfItem(product="Why NYU Essay", file="essays/why-nyu.pdf")]),
         files={"essays/why-nyu.pdf": PDF},
         downloads=[],
         store=FakeDeliveries(),
@@ -93,7 +94,7 @@ def setup(monkeypatch):
             raise route.storage.FileTooLarge(name)
         return data
 
-    monkeypatch.setattr(route, "pdf_items", lambda checkout_id: state.items)
+    monkeypatch.setattr(route, "contents", lambda checkout_id: state.bought)
     monkeypatch.setattr(route.storage, "download", fake_download)
     for name in ("claim", "mark_sent", "release"):
         monkeypatch.setattr(route.deliveries, name, getattr(state.store, name))
@@ -193,7 +194,7 @@ def test_other_events_are_ignored(setup):
 
 
 def test_products_without_a_pdf_send_nothing(setup):
-    setup.items = []
+    setup.bought = Contents()
     res, outbox = post(setup.client, event())
     assert res.status_code == 200 and res.get_json()["note"] == "nothing to deliver"
     assert outbox == [] and setup.store.status == {}
@@ -241,27 +242,53 @@ def test_missing_settings_fail_loudly(setup):
 # --- Reading products from Stripe ---------------------------------------------------
 
 
-def stripe_items(*metadata):
+def stripe_items(*metadata, quantity=1):
     data = []
     for i, meta in enumerate(metadata):
         product = SimpleNamespace(id=f"prod_{i}", name=f"Product {i}", metadata=meta)
-        data.append(SimpleNamespace(price=SimpleNamespace(product=product)))
+        data.append(SimpleNamespace(price=SimpleNamespace(product=product), quantity=quantity))
     lists = SimpleNamespace(list=lambda checkout_id, params: SimpleNamespace(data=data))
     return SimpleNamespace(checkout=SimpleNamespace(sessions=SimpleNamespace(line_items=lists)))
 
 
-def test_pdf_items_reads_product_metadata():
+def test_contents_reads_product_metadata():
     client = stripe_items({"pdf": "a.pdf"}, {}, {"pdf": "folder/b essay.pdf"}, {"pdf": "a.pdf"})
-    assert pdf_items("cs_1", client=client) == [
+    assert contents("cs_1", client=client).pdfs == [
         PdfItem(product="Product 0", file="a.pdf"),
         PdfItem(product="Product 2", file="folder/b essay.pdf"),
     ]
 
 
 @pytest.mark.parametrize("name", ["../secret.pdf", "/etc/passwd.pdf", "notes.txt", "a/../../b.pdf", ""])
-def test_pdf_items_refuses_unsafe_file_names(name):
+def test_contents_refuses_unsafe_file_names(name):
     if not name:
-        assert pdf_items("cs_1", client=stripe_items({"pdf": name})) == []
+        assert contents("cs_1", client=stripe_items({"pdf": name})).empty
         return
     with pytest.raises(BadPdfName):
-        pdf_items("cs_1", client=stripe_items({"pdf": name}))
+        contents("cs_1", client=stripe_items({"pdf": name}))
+
+
+def test_contents_counts_essay_reviews():
+    bought = contents("cs_1", client=stripe_items({"service": "essay-review"}, {"pdf": "a.pdf"}, quantity=2))
+    assert bought.essay_reviews == 2 and bought.essay_review_name == "Product 0"
+    assert [p.file for p in bought.pdfs] == ["a.pdf"]
+
+
+# --- Essay Review purchases ---------------------------------------------------------
+
+
+def test_essay_review_purchase_emails_the_intake_link(setup):
+    setup.bought = Contents(essay_reviews=1, essay_review_name="Essay Review")
+    res, outbox = post(setup.client, event(checkout_id="cs_test_essay123"))
+    assert res.status_code == 200 and len(outbox) == 1
+    msg = outbox[0]
+    assert "https://vitaprep.org/essay-review/intake?session_id=cs_test_essay123" in msg.body
+    assert "Essay Review" in msg.body and msg.attachments == []
+    assert setup.downloads == []
+
+
+def test_essay_review_needs_no_pdf_bucket(setup):
+    setup.client.application.config["PDF_BUCKET"] = ""
+    setup.bought = Contents(essay_reviews=1, essay_review_name="Essay Review")
+    res, outbox = post(setup.client, event())
+    assert res.status_code == 200 and len(outbox) == 1

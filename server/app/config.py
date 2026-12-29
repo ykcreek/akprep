@@ -30,6 +30,13 @@ def load_config(app):
     app.config["STRIPE_WEBHOOK_SECRET"] = os.getenv("STRIPE_WEBHOOK_SECRET", "")
     # The private Cloud Storage bucket holding the PDFs
     app.config["PDF_BUCKET"] = os.getenv("PDF_BUCKET", "")
+    # Email signups: rows go to this tab of SIGNUP_SHEET_ID (defaults to INTAKE_SHEET_ID)
+    app.config["SIGNUP_SHEET_ID"] = os.getenv("SIGNUP_SHEET_ID", "")
+    app.config["SIGNUP_SHEET_TAB"] = os.getenv("SIGNUP_SHEET_TAB", "Email list")
+    # The free checklist's file name in PDF_BUCKET. Unset: signups are saved but nothing is emailed.
+    app.config["CHECKLIST_PDF"] = os.getenv("CHECKLIST_PDF", "")
+    # The website, for links in emails (the Essay Review intake link)
+    app.config["SITE_URL"] = os.getenv("SITE_URL", "https://vitaprep.org")
     # Firestore's project, if it isn't the one the server runs in
     app.config["FIRESTORE_PROJECT_ID"] = os.getenv("FIRESTORE_PROJECT_ID", "")
 

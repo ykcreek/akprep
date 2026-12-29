@@ -61,13 +61,13 @@ export default function ProductPage() {
             ) : (
               <Stack gap={3}>
                 <Text tone="secondary">This isn’t on sale yet. Leave your email to join the waitlist.</Text>
-                <EmailCapture source="product" cta="Join the waitlist" />
+                {product.id !== 'one-on-one' && <EmailCapture source="product" list={product.id} cta="Join the waitlist" />}
               </Stack>
             )}
 
             {product.id === 'essay-review' && (
               <Text size="sm" tone="secondary">
-                After buying, you send us your draft through the <Link to="/essay-review/intake">essay intake form</Link>.
+                After buying, you’ll get a link (on screen and by email) to send us your draft.
               </Text>
             )}
 

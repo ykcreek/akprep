@@ -1,12 +1,17 @@
-import { useParams } from 'react-router-dom'
+import { useParams, useSearchParams } from 'react-router-dom'
 import { Card, EmailCapture, Link, Section, SectionHeader, Stack, Text } from '@/shared/components'
 import { learningOnly, products, type ProductId } from '@/shared/config/products'
 import { site } from '@/shared/config/site'
 import NotFound from '@/pages/NotFound/NotFound'
 
-/** Where checkout redirects after a purchase. */
+/**
+ * Where checkout redirects after a purchase. The Stripe Payment Link should redirect to
+ * /thank-you/<id>?session_id={CHECKOUT_SESSION_ID}, so the essay form knows the purchase.
+ */
 export default function ThankYou() {
   const { id } = useParams()
+  const [params] = useSearchParams()
+  const sessionId = params.get('session_id')
   if (!id || !Object.hasOwn(products, id) || id === 'one-on-one' || id === 'checklist') return <NotFound />
 
   const product = products[id as ProductId]
@@ -20,9 +25,17 @@ export default function ThankYou() {
             {product.id === 'essay-review' ? (
               <>
                 <Text>Next, send us your draft so we can start your review.</Text>
-                <Link to="/essay-review/intake" variant="dark" size="lg" fullWidth>
+                <Link
+                  to={sessionId ? `/essay-review/intake?session_id=${encodeURIComponent(sessionId)}` : '/essay-review/intake'}
+                  variant="dark"
+                  size="lg"
+                  fullWidth
+                >
                   Send my essay
                 </Link>
+                <Text size="sm" tone="secondary">
+                  We’ve also emailed you this link, so you can come back to it later.
+                </Text>
               </>
             ) : (
               <>

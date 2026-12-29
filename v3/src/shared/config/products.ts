@@ -5,8 +5,15 @@
  * For a PDF product sold through a Stripe Payment Link:
  * - upload the PDF to the private `vitaprep-pdfs` bucket (project vitaprep-api)
  * - in Stripe, give the product metadata `pdf` = the file's name, e.g. `playbook.pdf`
- * - set the Payment Link's after-payment redirect to https://vitaprep.org/thank-you/<id>
+ * - set the Payment Link's after-payment redirect to
+ *   https://vitaprep.org/thank-you/<id>?session_id={CHECKOUT_SESSION_ID}
  * The server then emails the PDF to the buyer once Stripe confirms payment.
+ *
+ * For the Essay Review: give its Stripe product metadata `service` = `essay-review`, and use the
+ * same redirect (with {CHECKOUT_SESSION_ID}, which Stripe fills in). The buyer gets a link to the
+ * essay form on screen and by email; the server checks the purchase before accepting an essay.
+ *
+ * The free checklist: upload it to the bucket and set CHECKLIST_PDF on the server to its name.
  */
 import { site } from './site'
 
