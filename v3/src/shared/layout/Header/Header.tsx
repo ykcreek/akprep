@@ -46,6 +46,8 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-black/8 bg-white/75 backdrop-blur-md backdrop-saturate-180">
+      {/* Reading progress along the bottom edge (styles/effects.css); hidden where unsupported */}
+      <span className="scroll-progress" aria-hidden="true" />
       <Container className="flex items-center justify-between py-3">
         <Link to="/" variant="plain" className="flex items-center gap-3" onClick={close}>
           <Image src={images.brand.logo} alt="" className="h-[38px] w-auto" priority />
