@@ -16,6 +16,7 @@ It does two things:
 - `POST /interest-form/submit-form` receives the v3 interest form, emails it to the founders as a CSV and adds it to a Google Sheet. Only browsers on the sites in `ALLOWED_ORIGINS` may call it.
 - `POST /stripe/webhook` is called by Stripe when someone pays. It emails the buyer the PDF they bought, or for an Essay Review, the link to send their essay. Only Stripe can call it: every request must carry Stripe's signature.
 - `POST /signup/email` adds an email signup (the free checklist or a product waitlist) to the "Email list" tab of the sheet, and emails the checklist PDF. Any one address gets at most one checklist email a day.
+- `POST /signup/unsubscribe` takes someone off the email list. Called by the website's `/unsubscribe` page and by mail apps' own Unsubscribe button. Links are signed, so nobody can unsubscribe someone else.
 - `POST /essay-review/submit` takes a paid Essay Review's draft. It asks Stripe whether the checkout in the link was paid and included an Essay Review, allows one essay per review bought, emails the founders the draft and the student a confirmation.
 
 `GET /` answers with a short message, which is handy for checking the service is up. Accounts, sign-up, payments and the old contact form were removed; they're in git history if they're ever needed.
@@ -65,3 +66,28 @@ When a checkout is paid, Stripe tells the server, and the server emails the buye
 7. **Test** in Stripe's test mode first (test keys, a test webhook, card `4242 4242 4242 4242`), then repeat with live keys.
 
 If a delivery fails (file missing, email down), the server answers Stripe with an error and Stripe retries for up to 3 days. Failed attempts show under Developers → Webhooks, where an event can be resent after fixing the cause. The logs name the checkout id, never the buyer.
+
+## Sending a newsletter
+
+`send_newsletter.py` emails everyone on the list (the "Email list" tab), skipping anyone who unsubscribed. Each email gets the person's own unsubscribe link, Gmail's one-click Unsubscribe button, and our mailing address, which US law (CAN-SPAM) requires in marketing email.
+
+It needs two server settings: `UNSUBSCRIBE_SECRET` (a secret, signs the links) and `MAILING_ADDRESS` (a postal address or PO box). It refuses to send without them.
+
+One-time setup, from `server/` with the requirements installed:
+
+```sh
+gcloud auth application-default login --scopes=openid,https://www.googleapis.com/auth/userinfo.email,https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/spreadsheets
+gcloud auth application-default set-quota-project vitaprep-api
+```
+
+Write the email as plain text in `newsletters/` (that folder isn't committed), then:
+
+```sh
+python send_newsletter.py newsletters/2027-01.txt --subject "Transfer deadlines this month" --campaign 2027-01             # dry run
+python send_newsletter.py newsletters/2027-01.txt --subject "Transfer deadlines this month" --campaign 2027-01 --test-to you@example.com
+python send_newsletter.py newsletters/2027-01.txt --subject "Transfer deadlines this month" --campaign 2027-01 --send
+```
+
+- `--list` picks who gets it: `checklist` (default), a product's waitlist such as `playbook`, or `all`.
+- Gmail sends about 500 emails a day, so a run sends at most `--limit` (400). Run the same command the next day to continue; everyone already sent that `--campaign` is skipped.
+- Settings and the Gmail password are read from the live Cloud Run service and Secret Manager as you, so nothing secret is saved on your computer.

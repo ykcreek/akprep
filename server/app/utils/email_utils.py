@@ -66,23 +66,35 @@ def send_purchase_email(to, products, files, essay_review=None, essay_url=None):
     mail.send(msg)
 
 
-def send_checklist_email(to, file_name, data):
+def send_checklist_email(to, file_name, data, footer="", headers=None):
     """Email someone the free checklist they asked for on the website."""
+    body = (
+        "Hi,\n\n"
+        "Here's the transfer application timeline checklist you asked for. It's attached as a PDF.\n\n"
+        "Questions about your transfer? Just reply to this email.\n\n"
+        "— Vita Prep\n\n"
+        "If you didn't ask for this, someone entered your address on vitaprep.org; "
+        "ignore this email, or unsubscribe below.\n"
+    )
     msg = Message(
         subject="Your transfer application checklist",
         recipients=[_one_line(to)],
-        body=(
-            "Hi,\n\n"
-            "Here's the transfer application timeline checklist you asked for. It's attached as a PDF.\n\n"
-            "Questions about your transfer? Just reply to this email.\n\n"
-            "You're getting this because this address was entered on vitaprep.org. "
-            "If that wasn't you, ignore this email and you won't hear from us. "
-            "To stop any future emails, reply with \"unsubscribe\".\n\n"
-            "— Vita Prep"
-        ),
+        body=body + ("\n" + footer if footer else "\nTo stop any future emails, reply with \"unsubscribe\"."),
+        extra_headers=headers or None,
     )
     msg.attach(file_name, "application/pdf", data)
     mail.send(msg)
+
+
+def send_list_email(connection, to, subject, text, footer, headers):
+    """One newsletter email, sent over an already-open SMTP connection."""
+    msg = Message(
+        subject=_one_line(subject),
+        recipients=[_one_line(to)],
+        body=f"{text.rstrip()}\n\n{footer}\n",
+        extra_headers=headers,
+    )
+    connection.send(msg)
 
 
 def send_essay_to_founders(essay, buyer_email):

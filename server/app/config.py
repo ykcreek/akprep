@@ -37,6 +37,12 @@ def load_config(app):
     app.config["CHECKLIST_PDF"] = os.getenv("CHECKLIST_PDF", "")
     # The website, for links in emails (the Essay Review intake link)
     app.config["SITE_URL"] = os.getenv("SITE_URL", "https://vitaprep.org")
+    # Signs unsubscribe links. A long random value, kept in Secret Manager.
+    app.config["UNSUBSCRIBE_SECRET"] = os.getenv("UNSUBSCRIBE_SECRET", "")
+    # Our postal address, required at the bottom of newsletters (US CAN-SPAM). A PO box is fine.
+    app.config["MAILING_ADDRESS"] = os.getenv("MAILING_ADDRESS", "")
+    # This server's own address, for the one-click unsubscribe header in emails
+    app.config["API_URL"] = os.getenv("API_URL", "https://vitaprep-api-915926067920.us-central1.run.app")
     # Firestore's project, if it isn't the one the server runs in
     app.config["FIRESTORE_PROJECT_ID"] = os.getenv("FIRESTORE_PROJECT_ID", "")
 

@@ -67,3 +67,15 @@ def _ensure_tab(session, base, tab):
         )
         added.raise_for_status()
     _has_tab.add((base, tab))
+
+
+def read_rows(sheet_id, tab, session=None):
+    """Every row of a tab, header included, as lists of strings."""
+    session = session or _default_session()
+    base = f"{API}/{quote(sheet_id, safe='')}"
+    prefix = "'" + tab.replace("'", "''") + "'"
+    response = session.get(f"{base}/values/{quote(prefix, safe='!:')}", timeout=20)
+    if response.status_code == 400:  # no such tab yet
+        return []
+    response.raise_for_status()
+    return response.json().get("values", [])

@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 
 from flask import Blueprint, current_app, jsonify, request
 
-from app.utils import firestore, sheets, storage
+from app.utils import firestore, sheets, storage, unsubscribe
 from app.utils.email_utils import send_checklist_email
 from app.utils.origins import reject_other_sites
 from app.utils.rate_limit import RateLimit, client_ip
@@ -42,6 +42,8 @@ RESEND_AFTER_SECONDS = 24 * 60 * 60
 MAX_CHECKLIST_BYTES = 10_000_000
 # 5 signups per IP per 10 minutes
 limiter = RateLimit(limit=5, window_seconds=600)
+# Unsubscribing is harmless, so a looser limit
+unsubscribe_limiter = RateLimit(limit=30, window_seconds=600)
 
 
 def _key(address, list_name):
@@ -105,10 +107,42 @@ def join():
         try:
             name = config["CHECKLIST_PDF"]
             data = storage.download(config["PDF_BUCKET"], name, MAX_CHECKLIST_BYTES)
-            send_checklist_email(address, os.path.basename(name), data)
+            try:
+                footer, headers = unsubscribe.footer(address), unsubscribe.headers(address)
+            except unsubscribe.NotConfigured:
+                footer, headers = "", {}
+            send_checklist_email(address, os.path.basename(name), data, footer, headers)
             firestore.update(COLLECTION, key, {"lastSentAt": now})
         except Exception:
             log.exception("Signup: sending the checklist failed")
             return jsonify({"error": "You're signed up, but we couldn't send the checklist. Please try again."}), 502
 
     return jsonify({"success": True, "emailed": emailed}), 200
+
+
+@signup.route("/unsubscribe", methods=["POST"])
+def leave():
+    """
+    Unsubscribe from list emails. Called by the website's /unsubscribe page (JSON), and
+    by mail apps' own Unsubscribe button (RFC 8058 one-click: u and t in the URL).
+    """
+    if request.content_length and request.content_length > MAX_BODY_BYTES:
+        return jsonify({"error": "Too large."}), 413
+    if not unsubscribe_limiter.allow(client_ip()):
+        return jsonify({"error": "Too many tries. Please wait a few minutes and try again."}), 429
+
+    data = request.get_json(silent=True) if request.is_json else None
+    data = data if isinstance(data, dict) else {}
+    u = data.get("u") or request.args.get("u")
+    t = data.get("t") or request.args.get("t")
+    try:
+        if not unsubscribe.valid(u, t):
+            return jsonify({"error": "This unsubscribe link isn't valid. Reply to any of our emails and we'll remove you."}), 400
+        unsubscribe.unsubscribe(u)
+    except unsubscribe.NotConfigured:
+        log.error("Unsubscribe: UNSUBSCRIBE_SECRET is not set")
+        return jsonify({"error": "Unsubscribing isn't available right now. Reply to any of our emails and we'll remove you."}), 503
+    except Exception:
+        log.exception("Unsubscribe: recording failed")
+        return jsonify({"error": "Something went wrong. Please try again."}), 502
+    return jsonify({"success": True}), 200
