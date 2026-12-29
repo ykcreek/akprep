@@ -19,7 +19,7 @@ export const site = {
   embeds: {
     interestForm:
       'https://docs.google.com/forms/d/e/1FAIpQLSfnJkY0IqROOqFqPGpUpQWTioM6He9EqT9sBfAQ-X_fO-yhkA/viewform?embedded=true',
-    bookingCalendar: 'https://cal.com/vita-prep-cb06c0/intro-call',
+    bookingCalendar: 'https://cal.com/vita-prep/vitaprep-intro-call',
   },
 
   pricing: {
