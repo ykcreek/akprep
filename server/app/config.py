@@ -25,7 +25,7 @@ def load_config(app):
     app.config["INTAKE_SHEET_ID"] = os.getenv("INTAKE_SHEET_ID", "")
 
     # Selling PDFs through Stripe (see app/routes/stripe_webhook.py)
-    # A restricted key with read access to Checkout Sessions, Prices and Products
+    # A restricted key: read Checkout Sessions; write Products, Prices and Payment Links (admin portal)
     app.config["STRIPE_SECRET_KEY"] = os.getenv("STRIPE_SECRET_KEY", "")
     # The webhook endpoint's signing secret, "whsec_..."
     app.config["STRIPE_WEBHOOK_SECRET"] = os.getenv("STRIPE_WEBHOOK_SECRET", "")
@@ -46,5 +46,15 @@ def load_config(app):
     app.config["API_URL"] = os.getenv("API_URL", "https://vitaprep-api-915926067920.us-central1.run.app")
     # Firestore's project, if it isn't the one the server runs in
     app.config["FIRESTORE_PROJECT_ID"] = os.getenv("FIRESTORE_PROJECT_ID", "")
+
+    # Admin portal (see app/utils/admin_auth.py)
+    # The OAuth client id of the portal's "Sign in with Google" button (…apps.googleusercontent.com)
+    app.config["GOOGLE_CLIENT_ID"] = os.getenv("GOOGLE_CLIENT_ID", "")
+    # Google accounts allowed in, comma-separated
+    app.config["ADMIN_EMAILS"] = os.getenv("ADMIN_EMAILS", "")
+    # Signs admin passes. A long random value, kept in Secret Manager.
+    app.config["ADMIN_SESSION_SECRET"] = os.getenv("ADMIN_SESSION_SECRET", "")
+    # Public Cloud Storage bucket for images the portal uploads (school logos)
+    app.config["SITE_ASSETS_BUCKET"] = os.getenv("SITE_ASSETS_BUCKET", "")
 
     mail.init_app(app)

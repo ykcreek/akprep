@@ -11,13 +11,14 @@ The interest-form tests send no real email: while `TESTING` is on, Flask-Mail re
 
 ## What the server does
 
-It does two things:
-
 - `POST /interest-form/submit-form` receives the v3 interest form, emails it to the founders as a CSV and adds it to a Google Sheet. Only browsers on the sites in `ALLOWED_ORIGINS` may call it.
 - `POST /stripe/webhook` is called by Stripe when someone pays. It emails the buyer the PDF they bought, or for an Essay Review, the link to send their essay. Only Stripe can call it: every request must carry Stripe's signature.
 - `POST /signup/email` adds an email signup (the free checklist or a product waitlist) to the "Email list" tab of the sheet, and emails the checklist PDF. Any one address gets at most one checklist email a day.
 - `POST /signup/unsubscribe` takes someone off the email list. Called by the website's `/unsubscribe` page and by mail apps' own Unsubscribe button. Links are signed, so nobody can unsubscribe someone else.
 - `POST /essay-review/submit` takes a paid Essay Review's draft. It asks Stripe whether the checkout in the link was paid and included an Essay Review, allows one essay per review bought, emails the founders the draft and the student a confirmation.
+
+- `GET /site/logos` lists the home page's school logos (from the admin portal); `POST /site/visit` counts one visit by source, campaign and landing page, for the portal's Analytics. No cookies or IP addresses are stored, only daily counters.
+- `/admin/...` is the admin portal: sign-in, overview, analytics, logos and Stripe products. See "The admin portal" below.
 
 `GET /` answers with a short message, which is handy for checking the service is up. Accounts, sign-up, payments and the old contact form were removed; they're in git history if they're ever needed.
 
@@ -31,6 +32,8 @@ It does two things:
 | `CHECKLIST_PDF` | Optional. The free checklist's file name in `PDF_BUCKET`. Unset: signups are saved but nothing is emailed |
 | `SIGNUP_SHEET_ID`, `SIGNUP_SHEET_TAB` | Optional. Where signups go; defaults to the interest-form sheet, tab "Email list" (created automatically) |
 | `SITE_URL` | Optional. The website, for the Essay Review link in emails. Defaults to `https://vitaprep.org` |
+| `GOOGLE_CLIENT_ID`, `ADMIN_EMAILS`, `ADMIN_SESSION_SECRET` | Admin portal sign-in (see below). Without them the portal refuses every sign-in |
+| `SITE_ASSETS_BUCKET` | Admin portal. The public bucket for uploaded logos |
 | `INTAKE_SHEET_ID` | Optional. The Google Sheet that collects every form: the long id in its URL, `docs.google.com/spreadsheets/d/<id>/edit` |
 
 Each submission is emailed and also added to the sheet. If one of them fails, the other still keeps the submission. The visitor sees an error only if both fail.
@@ -91,3 +94,28 @@ python send_newsletter.py newsletters/2027-01.txt --subject "Transfer deadlines 
 - `--list` picks who gets it: `checklist` (default), a product's waitlist such as `playbook`, or `all`.
 - Gmail sends about 500 emails a day, so a run sends at most `--limit` (400). Run the same command the next day to continue; everyone already sent that `--campaign` is skipped.
 - Settings and the Gmail password are read from the live Cloud Run service and Secret Manager as you, so nothing secret is saved on your computer.
+
+## The admin portal
+
+The website's `/admin` pages, for the founders: email-list and visit numbers, school logos, and Stripe products with shareable checkout links.
+
+**Sign-in.** Admins use "Sign in with Google". The server checks Google's token was made for our own client (`GOOGLE_CLIENT_ID`), that Google verified the email, and that the email is in `ADMIN_EMAILS`. It then gives the portal an 8-hour pass signed with `ADMIN_SESSION_SECRET`, checked on every admin request. Taking an email off `ADMIN_EMAILS` locks that person out straight away. There are no passwords.
+
+| Route | What it does |
+|---|---|
+| `POST /admin/session` | Google ID token in, admin pass out |
+| `GET /admin/overview` | Subscriber counts (from the "Email list" tab, minus unsubscribes) and the last 30 days of visits |
+| `GET /admin/analytics?days=30` | Visits by day, source, campaign and landing page (7 to 90 days) |
+| `GET/POST /admin/logos`, `DELETE /admin/logos/<id>`, `POST /admin/logos/order` | The home page's school logos |
+| `GET/POST /admin/products`, `GET /admin/products/<id>`, `POST /admin/products/<id>/link`, `POST /admin/products/<id>/archive` | Stripe products and their Payment Links |
+
+### Setting it up (one time)
+
+1. **Google sign-in.** In Google Cloud (project `vitaprep-api`) → APIs & Services → OAuth consent screen: set it up as External, app name "Vita Prep Admin". Then Credentials → Create credentials → OAuth client ID → Web application. Under Authorized JavaScript origins add `https://vitaprep.org`, `https://vitaprep-staging.web.app` and `http://localhost:5174` (no redirect URIs needed). Copy the client id (`…apps.googleusercontent.com`): it goes in the server's `GOOGLE_CLIENT_ID` and the website's `VITE_GOOGLE_CLIENT_ID` (a GitHub Actions variable). It is not a secret.
+2. **Who's an admin.** Set `ADMIN_EMAILS` to the founders' Google accounts, comma-separated.
+3. **The pass secret.** Create a Secret Manager secret `ADMIN_SESSION_SECRET` with a long random value (`python -c "import secrets; print(secrets.token_urlsafe(48))"`) and give it to the service like the other secrets.
+4. **Logo bucket.** Create a bucket (e.g. `vitaprep-site-assets`), give `allUsers` "Storage Object Viewer" on it so the site can show the images, and give the server's service account "Storage Object Admin" on it. Set `SITE_ASSETS_BUCKET`.
+5. **PDF uploads.** To upload product PDFs from the portal, also give the service account "Storage Object Creator" on the PDF bucket.
+6. **Stripe.** Edit the restricted key (`STRIPE_SECRET_KEY`) in Stripe → Developers → API keys: add **Write** for Products, Prices and Payment Links. Without them the Products page explains what's missing.
+
+Checkout links made in the portal show Stripe's own confirmation page after payment; the PDF or the essay link still arrives by email from the webhook, as for any product with `pdf` or `service` metadata.

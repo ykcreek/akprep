@@ -1,28 +1,29 @@
 import { Outlet, useNavigate } from 'react-router-dom'
-import { ExternalLink, LayoutDashboard, LogOut, Settings, Users } from 'lucide-react'
+import { BarChart3, ExternalLink, Image, LayoutDashboard, LogOut, ShoppingBag } from 'lucide-react'
 import { Link } from '@/shared/components'
-import { useAuth } from '@/shared/auth/AuthContext'
+import { clearAdminSession, useAdminSession } from '@/shared/admin'
 import { site } from '@/shared/config/site'
 import { cx } from '@/shared/utils/cx'
 
 const nav = [
-  { label: 'Dashboard', to: '/admin', icon: LayoutDashboard },
-  { label: 'Students', to: '/admin/students', icon: Users },
-  { label: 'Site Editor', to: '/admin/site-editor', icon: Settings },
+  { label: 'Overview', to: '/admin', icon: LayoutDashboard },
+  { label: 'Analytics', to: '/admin/analytics', icon: BarChart3 },
+  { label: 'Products', to: '/admin/products', icon: ShoppingBag },
+  { label: 'Logos', to: '/admin/logos', icon: Image },
 ]
 
 function Sidebar() {
-  const { logout } = useAuth()
+  const session = useAdminSession()
   const navigate = useNavigate()
 
   const signOut = () => {
-    logout()
-    navigate('/login', { replace: true })
+    clearAdminSession()
+    navigate('/admin/login', { replace: true })
   }
 
   const [first] = site.name.split(' ')
 
-  // Phones: one compact bar (brand + icon actions, then three equal tabs).
+  // Phones: one compact bar (brand + icon actions, then four equal tabs).
   // md and up: a fixed sidebar with the actions at the bottom.
   const actions = (compact: boolean) => (
     <>
@@ -61,7 +62,7 @@ function Sidebar() {
 
       <nav aria-label="Admin" className="flex flex-col gap-1 md:flex-1">
         <span className="eyebrow mb-2 hidden px-3 text-night-text md:block">Management</span>
-        <div className="grid grid-cols-3 gap-1 md:flex md:flex-col">
+        <div className="grid grid-cols-4 gap-1 md:flex md:flex-col">
           {nav.map(({ label, to, icon: Icon }) => (
             <Link
               key={to}
@@ -76,7 +77,14 @@ function Sidebar() {
         </div>
       </nav>
 
-      <div className="hidden flex-col gap-1 border-t border-night-raised pt-4 md:flex">{actions(false)}</div>
+      <div className="hidden flex-col gap-1 border-t border-night-raised pt-4 md:flex">
+        {session && (
+          <span className="truncate px-3 pb-2 text-xs text-night-text" title={session.email}>
+            {session.email}
+          </span>
+        )}
+        {actions(false)}
+      </div>
     </aside>
   )
 }

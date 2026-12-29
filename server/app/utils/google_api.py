@@ -9,7 +9,8 @@ import threading
 
 SCOPES = [
     "https://www.googleapis.com/auth/spreadsheets",
-    "https://www.googleapis.com/auth/devstorage.read_only",
+    # Read the PDFs; write the site-assets bucket. Each bucket's own permissions still apply.
+    "https://www.googleapis.com/auth/devstorage.read_write",
     "https://www.googleapis.com/auth/datastore",
 ]
 

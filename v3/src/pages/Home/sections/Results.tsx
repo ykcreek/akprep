@@ -1,20 +1,10 @@
 import { LogoWall, Section, SectionHeader, Stack, Text } from '@/shared/components'
-import { images } from '@/shared/assets/images'
 import { site } from '@/shared/config/site'
-
-const acceptances = [
-  { name: 'NYU Stern', src: images.schoolLogos.nyu },
-  { name: 'IU Kelley School of Business', src: images.schoolLogos.kelley },
-  { name: 'University of Virginia', src: images.schoolLogos.uva },
-  { name: 'University of Michigan', src: images.schoolLogos.umich },
-  { name: 'Vanderbilt University', src: images.schoolLogos.vanderbilt },
-  { name: 'University of Chicago', src: images.schoolLogos.uchicago },
-  { name: 'UC Berkeley', src: images.schoolLogos.berkeley },
-  { name: 'Purdue University', src: images.schoolLogos.purdue },
-  { name: 'UMass Amherst', src: images.schoolLogos.umassAmherst },
-]
+import { useSiteLogos } from '@/shared/utils/useSiteLogos'
 
 export function Results() {
+  const acceptances = useSiteLogos()
+
   return (
     <Section divider>
       <Stack gap={12}>
