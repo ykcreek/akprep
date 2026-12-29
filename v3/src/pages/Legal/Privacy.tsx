@@ -15,7 +15,9 @@ export default function Privacy() {
         points={[
           'We collect the information you give us — contact details and academic background — so we can advise you on transfer applications.',
           'We never sell your information and we do not use advertising or tracking cookies.',
-          'We share it only with the services we need to run (Google/Firebase for hosting and email, Stripe for payments).',
+          'We count visits to our site without cookies and without recording who you are, only to see how people find us.',
+          'If you join our email list, we email you only what you signed up for, and you can unsubscribe at any time.',
+          'We share it only with the services we need to run (Google/Firebase for hosting and email, Stripe for payments, Cal.com for booking calls).',
           `Students under ${legal.adultAge} need a parent or guardian’s permission. We do not knowingly collect information from children under ${legal.minimumAge}.`,
           <>You can ask us to see, correct or delete your information at any time: {email}.</>,
         ]}
@@ -46,6 +48,14 @@ export default function Privacy() {
           {features.accounts && (
             <ListItem>Account login details. Passwords are handled by Google Firebase Authentication; we never see them.</ListItem>
           )}
+          <ListItem>
+            Email list sign-ups: when you ask for our free checklist or join our email list, your email address, which
+            list you joined, where on the site you signed up, and when.
+          </ListItem>
+          <ListItem>
+            Booking details: when you book a call, the name, email and any notes you enter in our booking calendar
+            (run by Cal.com).
+          </ListItem>
           <ListItem>Messages and anything else you choose to tell us.</ListItem>
         </List>
         <Text>
@@ -59,14 +69,25 @@ export default function Privacy() {
           pages you request, for security and to keep the site running.{' '}
           {features.accounts &&
             'If you sign in, we store a login token in your browser’s local storage to keep you signed in. '}
-          We do not use advertising cookies, analytics trackers or
-          social media pixels.
+          We do not use advertising cookies, third-party analytics trackers or social media pixels.
+        </Text>
+        <Text>
+          <Text as="strong" weight="semibold">Visit counts.</Text> To learn how people find us, our website counts
+          each visit once, without cookies. It sends us only the page you arrived on, the name of the website that
+          linked you to us (for example, “linkedin.com”, never the full address), and any campaign tags in the link
+          you clicked. We add these to that day’s totals and save nothing else with them: not your IP address, no
+          device identifier, and nothing that could tell us who you are or follow you from one visit to the next. If your
+          browser sends a “Do Not Track” or “Global Privacy Control” signal, we do not count your visit at all.
         </Text>
       </DocumentSection>
 
       <DocumentSection id="how-we-use" number={3} title="How we use your information">
         <List gap={2}>
           <ListItem>To evaluate whether we are a good fit and to provide our coaching services.</ListItem>
+          <ListItem>
+            To send the free checklist and the emails you signed up for. Every email has an unsubscribe link.
+          </ListItem>
+          <ListItem>To understand, from visit totals, how people find our website and which pages help them.</ListItem>
           <ListItem>To communicate with you about your applications{features.accounts ? ', sessions and account' : ' and sessions'}.</ListItem>
           <ListItem>To process payments and refunds and keep business and tax records.</ListItem>
           <ListItem>To keep our website and services secure and prevent fraud.</ListItem>
@@ -86,7 +107,8 @@ export default function Privacy() {
         <List gap={2}>
           <ListItem>
             With service providers that run our business on our behalf: Google (Firebase and Google Cloud for hosting
-            and data storage; Gmail and Google Workspace for email, Meet and Docs) and Stripe (payments). They may use
+            and data storage; Gmail and Google Workspace for email, Meet, Docs and Sheets), Stripe (payments) and
+            Cal.com (booking calls). They may use
             your information only to provide their services to us.
           </ListItem>
           <ListItem>With colleges or other third parties only when you ask us to.</ListItem>
@@ -118,6 +140,11 @@ export default function Privacy() {
           tax and legal records. When we no longer need it, we delete it. You can ask us to delete your information
           sooner — see “Your choices and rights” below.
         </Text>
+        <Text>
+          We keep email list sign-ups until you unsubscribe or ask us to delete them. When you unsubscribe, we keep
+          only a scrambled (one-way hashed) form of your email address, so that we never email you again by mistake.
+          Visit counts are anonymous totals and are kept as long as they are useful.
+        </Text>
       </DocumentSection>
 
       <DocumentSection id="security" number={7} title="Security">
@@ -143,14 +170,16 @@ export default function Privacy() {
           have additional rights under state law; we will honor them where they apply.
         </Text>
         <Text>
-          <Text as="strong" weight="semibold">Do Not Track.</Text> Because we do not track you across websites, we do not change our practices in
-          response to browser “Do Not Track” signals.
+          <Text as="strong" weight="semibold">Do Not Track.</Text> We do not track you across websites. If your browser
+          sends a “Do Not Track” or “Global Privacy Control” signal, we also leave your visit out of our visit
+          counts.
         </Text>
       </DocumentSection>
 
       <DocumentSection id="third-party-links" number={9} title="Links to other websites">
         <Text>
-          Our site links to other services, such as Stripe checkout and Google Meet. Their own privacy policies apply
+          Our site links to or shows other services, such as Stripe checkout, our Cal.com booking calendar and Google
+          Meet. Their own privacy policies apply
           when you use them.
         </Text>
       </DocumentSection>
