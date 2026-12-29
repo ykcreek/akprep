@@ -1,6 +1,7 @@
 import { useParams } from 'react-router-dom'
-import { Alert, Card, EmailCapture, Link, Section, SectionHeader, Stack, Text } from '@/shared/components'
+import { Card, EmailCapture, Link, Section, SectionHeader, Stack, Text } from '@/shared/components'
 import { learningOnly, products, type ProductId } from '@/shared/config/products'
+import { site } from '@/shared/config/site'
 import NotFound from '@/pages/NotFound/NotFound'
 
 /** Where checkout redirects after a purchase. */
@@ -25,9 +26,19 @@ export default function ThankYou() {
               </>
             ) : (
               <>
-                <Text>Your copy of {product.name} will be here and in your email.</Text>
-                {/* Paid files must be served by the backend after it verifies the purchase, never from /public */}
-                <Alert tone="warning">Preview only — delivery isn’t connected yet, so there is no download link.</Alert>
+                {/* The server emails the PDF once Stripe confirms payment (server/app/routes/stripe_webhook.py).
+                    Paid files are never served from /public. */}
+                <Text>
+                  We’re emailing your copy of {product.name} to the address you used at checkout. It usually arrives
+                  within a few minutes.
+                </Text>
+                <Text size="sm" tone="secondary">
+                  Not there after 15 minutes? Check your spam folder, then email{' '}
+                  <Link href={`mailto:${site.contactEmail}`} variant="inline">
+                    {site.contactEmail}
+                  </Link>{' '}
+                  and we’ll send it again.
+                </Text>
               </>
             )}
             <Text size="xs" tone="muted">

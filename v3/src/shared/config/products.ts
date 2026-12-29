@@ -1,6 +1,12 @@
 /**
  * The product ladder. To launch a product, set its `url` to the checkout link and
  * its `status` to 'live'. While it is 'presale' the site shows a waitlist button.
+ *
+ * For a PDF product sold through a Stripe Payment Link:
+ * - upload the PDF to the private `vitaprep-pdfs` bucket (project vitaprep-api)
+ * - in Stripe, give the product metadata `pdf` = the file's name, e.g. `playbook.pdf`
+ * - set the Payment Link's after-payment redirect to https://vitaprep.org/thank-you/<id>
+ * The server then emails the PDF to the buyer once Stripe confirms payment.
  */
 import { site } from './site'
 
