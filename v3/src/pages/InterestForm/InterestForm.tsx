@@ -27,7 +27,7 @@ export default function InterestForm() {
           </>
         )}
 
-        <Text size="xs" tone="muted" align="center" italic>
+        <Text size="2xs" tone="muted" align="center" italic className="mx-auto max-w-[50rem]">
           {site.disclaimer}
         </Text>
       </Stack>

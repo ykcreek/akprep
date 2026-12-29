@@ -30,7 +30,7 @@ export const marginYClass: Record<Space, string> = {
 }
 
 export const textSizeClass: Record<TextSize, string> = {
-  xs: 'text-xs', sm: 'text-sm', md: 'text-md', lg: 'text-lg', xl: 'text-xl',
+  '2xs': 'text-2xs', xs: 'text-xs', sm: 'text-sm', md: 'text-md', lg: 'text-lg', xl: 'text-xl',
 }
 
 export const toneClass: Record<Tone, string> = {

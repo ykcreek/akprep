@@ -1,4 +1,4 @@
-import { Card, EmailCapture, Grid, Heading, Link, Section, SectionHeader, Stack, Text } from '@/shared/components'
+import { Card, Grid, Heading, Link, Section, SectionHeader, Stack, Text } from '@/shared/components'
 import { products } from '@/shared/config/products'
 
 const routes = [
@@ -29,12 +29,6 @@ export function StartHere() {
             </Link>
           ))}
         </Grid>
-        <Stack gap={3} align="center" className="mx-auto w-full max-w-[26rem]">
-          <Text tone="secondary" align="center">
-            Not sure where you are yet? Start with the timeline.
-          </Text>
-          <EmailCapture source="router" cta={products.checklist.cta} />
-        </Stack>
       </Stack>
     </Section>
   )
