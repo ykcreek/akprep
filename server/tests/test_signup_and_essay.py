@@ -124,9 +124,12 @@ def test_checklist_signup_saves_the_row_and_emails_the_pdf(env):
     msg = outbox[0]
     assert msg.recipients == ["student@example.com"]
     assert msg.attachments[0].data == CHECKLIST and msg.attachments[0].filename == "checklist.pdf"
-    assert "https://vitaprep.org/unsubscribe?u=" in msg.body and "PO Box 1" in msg.body
+    with env.client.application.app_context():
+        code = unsubscribe.code("student@example.com")
+    assert len(code) == 28 and f"https://vitaprep.org/unsubscribe/{code}" in msg.body and "PO Box 1" in msg.body
+    assert f'>Unsubscribe</a>' in msg.html and f"/unsubscribe/{code}" in msg.html
     assert msg.extra_headers["List-Unsubscribe-Post"] == "List-Unsubscribe=One-Click"
-    assert msg.extra_headers["List-Unsubscribe"].startswith("<https://api.example/signup/unsubscribe?u=")
+    assert msg.extra_headers["List-Unsubscribe"] == f"<https://api.example/signup/unsubscribe?k={code}>"
 
 
 def test_firestore_never_holds_the_address(env):
@@ -283,15 +286,14 @@ def test_essay_from_other_site_is_refused(env):
 # --- Unsubscribing ------------------------------------------------------------------
 
 
-def link_params(state, address="student@example.com"):
+def link_code(state, address="student@example.com"):
     with state.client.application.app_context():
-        u = unsubscribe.address_hash(address)
-        return u, unsubscribe.sign(u)
+        return unsubscribe.code(address)
 
 
 def test_unsubscribe_from_the_website_page(env):
-    u, t = link_params(env)
-    res = env.client.post("/signup/unsubscribe", json={"u": u, "t": t}, headers={"Origin": "https://vitaprep.org"})
+    k = link_code(env)
+    res = env.client.post("/signup/unsubscribe", json={"k": k}, headers={"Origin": "https://vitaprep.org"})
     assert res.status_code == 200
     with env.client.application.app_context():
         assert unsubscribe.is_unsubscribed("Student@Example.com")
@@ -299,9 +301,9 @@ def test_unsubscribe_from_the_website_page(env):
 
 
 def test_one_click_unsubscribe_from_a_mail_app(env):
-    u, t = link_params(env)
+    k = link_code(env)
     # Mail apps POST form data to the header's URL, with no Origin
-    res = env.client.post(f"/signup/unsubscribe?u={u}&t={t}", data="List-Unsubscribe=One-Click",
+    res = env.client.post(f"/signup/unsubscribe?k={k}", data="List-Unsubscribe=One-Click",
                           content_type="application/x-www-form-urlencoded")
     assert res.status_code == 200
     with env.client.application.app_context():
@@ -309,33 +311,34 @@ def test_one_click_unsubscribe_from_a_mail_app(env):
 
 
 def test_unsubscribing_twice_is_fine(env):
-    u, t = link_params(env)
+    k = link_code(env)
     for _ in range(2):
-        assert env.client.post("/signup/unsubscribe", json={"u": u, "t": t}).status_code == 200
+        assert env.client.post("/signup/unsubscribe", json={"k": k}).status_code == 200
 
 
-@pytest.mark.parametrize("change", ["t", "u", "both-missing"])
+@pytest.mark.parametrize("change", ["signature", "address", "missing", "short"])
 def test_forged_unsubscribe_links_do_nothing(env, change):
-    u, t = link_params(env)
-    if change == "t":
-        t = "0" * 32
-    elif change == "u":
-        u = link_params(env, "victim@example.com")[0]  # someone else's hash with our signature
+    k = link_code(env)
+    if change == "signature":
+        k = k[:16] + "A" * 12
+    elif change == "address":
+        k = link_code(env, "victim@example.com")[:16] + k[16:]  # someone else's id with our signature
+    elif change == "missing":
+        k = None
     else:
-        u = t = None
-    res = env.client.post("/signup/unsubscribe", json={"u": u, "t": t})
+        k = k[:20]
+    res = env.client.post("/signup/unsubscribe", json={"k": k})
     assert res.status_code == 400 and env.store.docs == {}
 
 
 def test_unsubscribe_without_a_secret_is_unavailable(env):
     env.client.application.config["UNSUBSCRIBE_SECRET"] = ""
-    res = env.client.post("/signup/unsubscribe", json={"u": "a" * 64, "t": "b" * 32})
+    res = env.client.post("/signup/unsubscribe", json={"k": "a" * 28})
     assert res.status_code == 503
 
 
 def test_signing_up_again_does_not_undo_an_unsubscribe(env):
-    u, t = link_params(env)
-    env.client.post("/signup/unsubscribe", json={"u": u, "t": t})
+    env.client.post("/signup/unsubscribe", json={"k": link_code(env)})
     env.now += signup_route.RESEND_AFTER_SECONDS
     res, outbox = join(env)
     assert res.status_code == 200 and len(outbox) == 1  # they still get the checklist they asked for

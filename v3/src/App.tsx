@@ -40,6 +40,7 @@ export default function App() {
             <Route path="/thank-you/:id" element={<ThankYou />} />
             <Route path="/essay-review/intake" element={<EssayIntake />} />
             <Route path="/unsubscribe" element={<Unsubscribe />} />
+            <Route path="/unsubscribe/:code" element={<Unsubscribe />} />
             <Route path="/faq" element={<FAQ />} />
             <Route path="/interest-form" element={<InterestForm />} />
             {features.accounts && <Route path="/login" element={<Login />} />}

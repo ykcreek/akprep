@@ -111,7 +111,8 @@ def join():
                 footer, headers = unsubscribe.footer(address), unsubscribe.headers(address)
             except unsubscribe.NotConfigured:
                 footer, headers = "", {}
-            send_checklist_email(address, os.path.basename(name), data, footer, headers)
+            footer_html = unsubscribe.footer_html(address) if footer else ""
+            send_checklist_email(address, os.path.basename(name), data, footer, headers, footer_html)
             firestore.update(COLLECTION, key, {"lastSentAt": now})
         except Exception:
             log.exception("Signup: sending the checklist failed")
@@ -124,7 +125,7 @@ def join():
 def leave():
     """
     Unsubscribe from list emails. Called by the website's /unsubscribe page (JSON), and
-    by mail apps' own Unsubscribe button (RFC 8058 one-click: u and t in the URL).
+    by mail apps' own Unsubscribe button (RFC 8058 one-click: the code in the URL as ?k=).
     """
     if request.content_length and request.content_length > MAX_BODY_BYTES:
         return jsonify({"error": "Too large."}), 413
@@ -133,12 +134,11 @@ def leave():
 
     data = request.get_json(silent=True) if request.is_json else None
     data = data if isinstance(data, dict) else {}
-    u = data.get("u") or request.args.get("u")
-    t = data.get("t") or request.args.get("t")
     try:
-        if not unsubscribe.valid(u, t):
+        address_id = unsubscribe.read_code(data.get("k") or request.args.get("k"))
+        if not address_id:
             return jsonify({"error": "This unsubscribe link isn't valid. Reply to any of our emails and we'll remove you."}), 400
-        unsubscribe.unsubscribe(u)
+        unsubscribe.unsubscribe(address_id)
     except unsubscribe.NotConfigured:
         log.error("Unsubscribe: UNSUBSCRIBE_SECRET is not set")
         return jsonify({"error": "Unsubscribing isn't available right now. Reply to any of our emails and we'll remove you."}), 503

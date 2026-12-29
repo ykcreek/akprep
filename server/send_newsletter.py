@@ -128,7 +128,8 @@ def main():
         if args.test_to:
             with mail.connect() as conn:
                 send_list_email(conn, args.test_to, f"[TEST] {args.subject}", text,
-                                unsubscribe.footer(args.test_to), unsubscribe.headers(args.test_to))
+                                unsubscribe.footer(args.test_to), unsubscribe.headers(args.test_to),
+                                unsubscribe.footer_html(args.test_to))
             print(f"Sent a test copy to {args.test_to}.")
             return
 
@@ -167,7 +168,8 @@ def main():
                             conn.__exit__(None, None, None)
                         conn = mail.connect().__enter__()
                     send_list_email(conn, address, args.subject, text,
-                                    unsubscribe.footer(address), unsubscribe.headers(address))
+                                    unsubscribe.footer(address), unsubscribe.headers(address),
+                                    unsubscribe.footer_html(address))
                 except Exception:
                     firestore.delete(SENT, key)  # not sent, so the next run retries it
                     raise

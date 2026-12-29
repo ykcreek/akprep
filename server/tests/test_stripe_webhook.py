@@ -166,7 +166,8 @@ def test_paid_checkout_emails_the_pdf_to_the_buyer(setup):
     assert len(outbox) == 1
     msg = outbox[0]
     assert msg.recipients == ["buyer@example.com"]
-    assert msg.subject == "Your Vita Prep purchase"
+    assert msg.subject == "Your Vita Prep order"
+    assert "The Vita Prep Team" in msg.body and "The Vita Prep Team" in msg.html
     assert "Why NYU Essay" in msg.body
     attachment = msg.attachments[0]
     assert (attachment.filename, attachment.content_type, attachment.data) == ("why-nyu.pdf", "application/pdf", PDF)
@@ -282,7 +283,8 @@ def test_essay_review_purchase_emails_the_intake_link(setup):
     res, outbox = post(setup.client, event(checkout_id="cs_test_essay123"))
     assert res.status_code == 200 and len(outbox) == 1
     msg = outbox[0]
-    assert "https://vitaprep.org/essay-review/intake?session_id=cs_test_essay123" in msg.body
+    link = "https://vitaprep.org/essay-review/intake?session_id=cs_test_essay123"
+    assert f"Submit your essay: {link}" in msg.body and f'href="{link}"' in msg.html
     assert "Essay Review" in msg.body and msg.attachments == []
     assert setup.downloads == []
 

@@ -1,6 +1,7 @@
 from flask import current_app
 from flask_mail import Message
 from app.config import mail
+from app.utils.email_template import html_email, text_email
 
 def _one_line(text):
     """Email headers must not contain line breaks."""
@@ -40,61 +41,77 @@ def _founders():
     return to or [current_app.config["MAIL_USERNAME"]]
 
 
+def _send(to, subject, body, button=None, small_print="", footer="", footer_html="", headers=None,
+          preheader="", attachments=(), connection=None, closing=""):
+    """Send a customer email in the house style, as HTML with a matching plain-text version."""
+    msg = Message(
+        subject=_one_line(subject),
+        recipients=[_one_line(to)],
+        body=text_email(body, button, small_print, footer, closing),
+        html=html_email(body, button, small_print, footer_html, preheader, closing),
+        extra_headers=headers or None,
+    )
+    for file_name, content_type, data in attachments:
+        msg.attach(file_name, content_type, data)
+    (connection or mail).send(msg)
+
+
 def send_purchase_email(to, products, files, essay_review=None, essay_url=None):
     """
     Email a buyer what they paid for.
     products: names of the PDF products. files: (file name, bytes) pairs to attach.
     essay_review / essay_url: the Essay Review's name and the link to send their draft.
     """
-    parts = ["Hi,", "", "Thanks for your purchase."]
+    lines = ["Hi there,", "Thank you for your purchase from Vita Prep."]
     if products:
         names = ", ".join(_one_line(p) for p in products)
-        parts += ["", f"Your copy of {names} is attached to this email."]
+        noun = "is attached" if len(files) == 1 else "are attached"
+        lines.append(f"Your copy of {names} {noun} to this email as a PDF. We recommend saving it somewhere easy to find.")
+    button = None
     if essay_url:
-        parts += [
-            "",
-            f"For your {_one_line(essay_review or 'Essay Review')}, send us your draft here:",
-            essay_url,
-            "",
-            "That link is tied to your purchase, so please don't share it.",
-        ]
-    parts += ["", "If anything is missing or won't open, just reply to this email and we'll sort it out.", "", "— Vita Prep"]
+        review = _one_line(essay_review or "Essay Review")
+        lines.append(
+            f"For your {review}, the next step is to send us your draft. Use the button below to share your essay, "
+            "the prompt and your deadline. This link is unique to your purchase, so please keep it to yourself."
+        )
+        button = ("Submit your essay", essay_url)
+    _send(
+        to,
+        "Your Vita Prep order",
+        "\n\n".join(lines),
+        button=button,
+        closing="If anything is missing or a file won't open, simply reply to this email and we'll sort it out right away.",
+        preheader="Thank you for your purchase. Here's everything you need.",
+        attachments=[(name, "application/pdf", data) for name, data in files],
+    )
 
-    msg = Message(subject="Your Vita Prep purchase", recipients=[_one_line(to)], body="\n".join(parts))
-    for file_name, data in files:
-        msg.attach(file_name, "application/pdf", data)
-    mail.send(msg)
 
-
-def send_checklist_email(to, file_name, data, footer="", headers=None):
+def send_checklist_email(to, file_name, data, footer="", headers=None, footer_html=""):
     """Email someone the free checklist they asked for on the website."""
-    body = (
-        "Hi,\n\n"
-        "Here's the transfer application timeline checklist you asked for. It's attached as a PDF.\n\n"
-        "Questions about your transfer? Just reply to this email.\n\n"
-        "— Vita Prep\n\n"
-        "If you didn't ask for this, someone entered your address on vitaprep.org; "
-        "ignore this email, or unsubscribe below.\n"
+    body = "\n\n".join([
+        "Hi there,",
+        "Thanks for your interest in Vita Prep. Your Transfer Application Timeline Checklist is attached to this email.",
+        "It lays out the transfer process month by month, along with the documents you'll need along the way. "
+        "Keep it handy, and check each date against your target schools' own deadlines.",
+        "Have a question about your transfer? Just reply to this email. We read every message.",
+    ])
+    _send(
+        to,
+        "Your Transfer Application Checklist",
+        body,
+        small_print="If you didn't request this, someone may have entered your address on vitaprep.org by mistake. "
+        "You can safely ignore this email.",
+        footer=footer or 'To stop future emails, reply with "unsubscribe".',
+        footer_html=footer_html,
+        headers=headers,
+        preheader="Your month-by-month guide to the transfer application.",
+        attachments=[(file_name, "application/pdf", data)],
     )
-    msg = Message(
-        subject="Your transfer application checklist",
-        recipients=[_one_line(to)],
-        body=body + ("\n" + footer if footer else "\nTo stop any future emails, reply with \"unsubscribe\"."),
-        extra_headers=headers or None,
-    )
-    msg.attach(file_name, "application/pdf", data)
-    mail.send(msg)
 
 
-def send_list_email(connection, to, subject, text, footer, headers):
+def send_list_email(connection, to, subject, text, footer, headers, footer_html):
     """One newsletter email, sent over an already-open SMTP connection."""
-    msg = Message(
-        subject=_one_line(subject),
-        recipients=[_one_line(to)],
-        body=f"{text.rstrip()}\n\n{footer}\n",
-        extra_headers=headers,
-    )
-    connection.send(msg)
+    _send(to, subject, text, footer=footer, footer_html=footer_html, headers=headers, connection=connection)
 
 
 def send_essay_to_founders(essay, buyer_email):
@@ -121,15 +138,10 @@ def send_essay_to_founders(essay, buyer_email):
 
 
 def send_essay_received(to, school, deadline):
-    msg = Message(
-        subject="We got your essay",
-        recipients=[_one_line(to)],
-        body=(
-            "Hi,\n\n"
-            f"Thanks! We've received your essay for {_one_line(school)} (deadline {deadline}). "
-            "We'll send your feedback by email.\n\n"
-            "If you need to add anything, just reply to this email.\n\n"
-            "— Vita Prep"
-        ),
-    )
-    mail.send(msg)
+    body = "\n\n".join([
+        "Hi there,",
+        f"Thank you. We've received your essay for {_one_line(school)} (deadline {deadline}).",
+        "A member of our team will review your draft and send your annotated feedback by email. "
+        "If you'd like to add context or share an updated draft in the meantime, just reply to this email.",
+    ])
+    _send(to, "We've received your essay", body, preheader="Your Essay Review is in our hands.")

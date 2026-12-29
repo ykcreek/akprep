@@ -78,7 +78,7 @@ def run(monkeypatch, tmp_path, capsys):
 
 
 def unsubscribe_address(run, address):
-    run.store.docs[(unsubscribe.COLLECTION, unsubscribe.address_hash(address))] = {"at": 1}
+    run.store.docs[(unsubscribe.COLLECTION, unsubscribe.address_id(address))] = {"at": 1}
 
 
 def test_dry_run_sends_nothing_and_shows_the_email(run):
@@ -86,7 +86,7 @@ def test_dry_run_sends_nothing_and_shows_the_email(run):
     sent, out = run()
     assert sent == []
     assert "3 addresses, 1 unsubscribed, 0 already sent 'c1', 2 to go" in out
-    assert "Deadlines are coming up." in out and "/unsubscribe?u=" in out and "PO Box 1" in out
+    assert "Deadlines are coming up." in out and "/unsubscribe/" in out and "PO Box 1" in out
 
 
 def test_send_reaches_each_subscriber_once_with_their_own_link(run):
@@ -94,8 +94,10 @@ def test_send_reaches_each_subscriber_once_with_their_own_link(run):
     sent, out = run("--send")
     assert [m.recipients for m in sent] == [["a@example.com"], ["B@example.com"]]
     for m in sent:
-        u = unsubscribe.address_hash(m.recipients[0])
-        assert f"u={u}" in m.body and f"u={u}" in m.extra_headers["List-Unsubscribe"]
+        u = unsubscribe.address_id(m.recipients[0])
+        assert f"/unsubscribe/{u}" in m.body and f"k={u}" in m.extra_headers["List-Unsubscribe"]
+        assert ">Unsubscribe</a>" in m.html and "Deadlines are coming up.</p>" in m.html
+        assert "The Vita Prep Team" in m.html and "The Vita Prep Team" in m.body
         assert m.extra_headers["List-Unsubscribe-Post"] == "List-Unsubscribe=One-Click"
     assert "Done: sent 2." in out
 
@@ -133,7 +135,7 @@ def test_sends_without_an_address_but_reminds(run):
     del run.settings["MAILING_ADDRESS"]
     sent, out = run("--send")
     assert len(sent) == 3 and "Reminder: MAILING_ADDRESS isn't set" in out
-    assert "Vita Prep," not in sent[0].body and "/unsubscribe?u=" in sent[0].body
+    assert "Vita Prep," not in sent[0].body and "/unsubscribe/" in sent[0].body
 
 
 def test_test_copy_works_before_the_address_is_set(run):
